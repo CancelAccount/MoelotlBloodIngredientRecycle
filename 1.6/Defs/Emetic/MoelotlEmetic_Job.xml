@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 呕吐中（Job） ================= -->
+  <!-- 催吐药剂引发的呕吐任务：区别于原版Vomit，呕吐结束后清除食物中毒 -->
+  <JobDef Class="MoelotlBloodIngredientRecycle.JobDef_VomitEmetic">
+    <defName>MoelotlEmeticVomit</defName>
+    <driverClass>MoelotlBloodIngredientRecycle.JobDriver_VomitEmetic</driverClass>
+    <playerInterruptible>false</playerInterruptible>
+    <casualInterruptible>false</casualInterruptible>
+    <reportString>Vomiting.</reportString>
+    <suspendable>false</suspendable>
+    <!-- 呕吐参数（可调） -->
+    <!-- 单次呕吐最短持续tick（60tick=1秒） -->
+    <minVomitTicks>300</minVomitTicks>
+    <!-- 单次呕吐最长持续tick -->
+    <maxVomitTicks>500</maxVomitTicks>
+    <!-- 呕吐结束后是否清除食物中毒 -->
+    <clearFoodPoisoning>true</clearFoodPoisoning>
+  </JobDef>
+</Defs>

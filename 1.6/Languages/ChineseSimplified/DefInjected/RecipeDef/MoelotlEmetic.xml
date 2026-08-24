@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 制作催吐药剂 -->
+  <MakeMoelotlEmeticDrug.label>制作催吐药剂</MakeMoelotlEmeticDrug.label>
+  <MakeMoelotlEmeticDrug.description>将腐蚀肉块与草药一同研磨混合，制成催吐药剂。</MakeMoelotlEmeticDrug.description>
+  <MakeMoelotlEmeticDrug.jobString>正在制作催吐药剂。</MakeMoelotlEmeticDrug.jobString>
+  <!-- 制作催吐药剂 x4 -->
+  <MakeMoelotlEmeticDrugX4.label>制作催吐药剂 x4</MakeMoelotlEmeticDrugX4.label>
+  <MakeMoelotlEmeticDrugX4.description>将腐蚀肉块与草药一同研磨混合，批量制成催吐药剂。</MakeMoelotlEmeticDrugX4.description>
+  <MakeMoelotlEmeticDrugX4.jobString>正在制作催吐药剂 x4。</MakeMoelotlEmeticDrugX4.jobString>
+</LanguageData>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 腐蚀肉糜配方 ================= -->
+  <!-- 1 个腐蚀肉块研磨成 10 份腐蚀肉糜 -->
+  <RecipeDef>
+    <defName>MakeMoelotlCorruptedMeatPaste</defName>
+    <label>Make corrupted meat paste</label>
+    <description>Grind corrupted flesh chunks into corrupted meat paste.</description>
+    <jobString>Making corrupted meat paste.</jobString>
+    <!-- 工作速度与技能：屠宰 -->
+    <workSpeedStat>ButcheryFleshSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>ButcherFlesh</effectWorking>
+    <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
+    <workAmount>300</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <targetCountAdjustment>10</targetCountAdjustment>
+    <!-- 制作台：屠宰台 -->
+    <recipeUsers>
+      <li>TableButcher</li>
+    </recipeUsers>
+    <ingredients>
+      <!-- 主料：腐蚀肉块 -->
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Axolotl_BloodIngredient</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Axolotl_BloodIngredient</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <MoelotlCorruptedMeatPaste>10</MoelotlCorruptedMeatPaste>
+    </products>
+    <displayPriority>0</displayPriority>
+  </RecipeDef>
+
+  <!-- ================= 腐蚀肉糜批量配方 ================= -->
+  <!-- 4 个腐蚀肉块研磨成 40 份腐蚀肉糜 -->
+  <RecipeDef>
+    <defName>MakeMoelotlCorruptedMeatPasteX4</defName>
+    <label>Make corrupted meat paste x4</label>
+    <description>Grind corrupted flesh chunks into corrupted meat paste.</description>
+    <jobString>Making corrupted meat paste x4.</jobString>
+    <!-- 工作速度与技能：屠宰 -->
+    <workSpeedStat>ButcheryFleshSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>ButcherFlesh</effectWorking>
+    <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
+    <workAmount>1200</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <targetCountAdjustment>10</targetCountAdjustment>
+    <!-- 制作台：屠宰台 -->
+    <recipeUsers>
+      <li>TableButcher</li>
+    </recipeUsers>
+    <ingredients>
+      <!-- 主料：腐蚀肉块 -->
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Axolotl_BloodIngredient</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    <!-- 原料：腐蚀肉块 -->
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Axolotl_BloodIngredient</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <MoelotlCorruptedMeatPaste>40</MoelotlCorruptedMeatPaste>
+    </products>
+    <displayPriority>0</displayPriority>
+  </RecipeDef>
+</Defs>

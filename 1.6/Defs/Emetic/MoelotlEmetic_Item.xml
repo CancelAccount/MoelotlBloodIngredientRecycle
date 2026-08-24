@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 催吐药剂 ================= -->
+  <!-- 以腐蚀肉块为原料制成的医疗药物：服用后引发呕吐，快速清除食物中毒，但会降低心情 -->
+  <ThingDef ParentName="DrugPillBase">
+    <defName>MoelotlEmeticDrug</defName>
+    <label>Emetic drug</label>
+    <description>A dark-red drug ground from corrupted flesh chunks. When taken, it triggers violent stomach contractions and repeated vomiting, expelling rotted food and toxins, thereby quickly curing food poisoning.\n\nNote: The process is extremely unpleasant, and this drug only clears existing food poisoning - it cannot prevent new infections.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MoelotlEmeticHigh</HediffDef>
+      <ThingDef>Axolotl_GrindingTable</ThingDef>
+      <ThingDef>Axolotl_BloodIngredient</ThingDef>
+    </descriptionHyperlinks>
+    <possessionCount>5</possessionCount>
+    <graphicData>
+      <!-- 贴图暂借用萌螈血丹（依赖模组内），后续可替换为本模组独立贴图 -->
+      <texPath>AFE_Item/Axolotl_CrimsonBloodPill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>800</WorkToMake>
+      <MarketValue>12</MarketValue>
+      <Mass>0.01</Mass>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <techLevel>Medieval</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>MoelotlEmeticHigh</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <!-- 药物comp：可纳入药物政策管理，无成瘾性（Forbiddable已由DrugBase基类提供，此处不重复声明） -->
+      <li Class="CompProperties_Drug">
+        <listOrder>1050</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

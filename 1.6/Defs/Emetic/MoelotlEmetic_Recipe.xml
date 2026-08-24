@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 催吐药剂配方（萌螈捣药台） ================= -->
+  <RecipeDef>
+    <defName>MakeMoelotlEmeticDrug</defName>
+    <label>Make emetic drug</label>
+    <description>Grind corrupted flesh chunks together with herbal medicine into an emetic drug.</description>
+    <jobString>Making emetic drug.</jobString>
+    <!-- 工作速度与技能：制药 -->
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_MakeStoneBlocks</soundWorking>
+    <workAmount>600</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <!-- 维持x个时按+/—时每次调整数量：5 -->
+    <targetCountAdjustment>5</targetCountAdjustment>
+    <!-- 制作台：萌螈捣药台 -->
+    <recipeUsers>
+      <li>Axolotl_GrindingTable</li>
+    </recipeUsers>
+    <!-- 前置研究：萌螈炼丹（捣药台制药线） -->
+    <!-- 需要智识3，5肉块和1草药 -->
+    <researchPrerequisite>Axolotl_Research_Alchemy</researchPrerequisite>
+    <skillRequirements>
+      <Intellectual>3</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <!-- 主料：腐蚀肉块 -->
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Axolotl_BloodIngredient</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <!-- 辅料：草药 -->
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Axolotl_BloodIngredient</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <MoelotlEmeticDrug>1</MoelotlEmeticDrug>
+    </products>
+    <displayPriority>0</displayPriority>
+  </RecipeDef>
+
+  <!-- ================= 催吐药剂批量配方（萌螈捣药台） ================= -->
+  <RecipeDef>
+    <defName>MakeMoelotlEmeticDrugX4</defName>
+    <label>Make emetic drug x4</label>
+    <description>Grind corrupted flesh chunks together with herbal medicine into emetic drugs.</description>
+    <jobString>Making emetic drug x4.</jobString>
+    <!-- 工作速度与技能：制药 -->
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_MakeStoneBlocks</soundWorking>
+    <workAmount>2400</workAmount>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <targetCountAdjustment>4</targetCountAdjustment>
+    <!-- 制作台：萌螈捣药台 -->
+    <recipeUsers>
+      <li>Axolotl_GrindingTable</li>
+    </recipeUsers>
+    <!-- 前置研究：萌螈炼丹 -->
+    <researchPrerequisite>Axolotl_Research_Alchemy</researchPrerequisite>
+    <skillRequirements>
+      <Intellectual>3</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <!-- 主料：腐蚀肉块 -->
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Axolotl_BloodIngredient</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <!-- 辅料：草药 -->
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Axolotl_BloodIngredient</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <MoelotlEmeticDrug>4</MoelotlEmeticDrug>
+    </products>
+    <displayPriority>0</displayPriority>
+  </RecipeDef>
+</Defs>

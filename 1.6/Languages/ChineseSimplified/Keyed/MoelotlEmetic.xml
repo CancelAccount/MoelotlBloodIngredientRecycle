@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 催吐药剂相关消息 -->
+  <MoelotlEmeticFoodPoisoningCleared>{PAWN}一阵呕吐过后，食物中毒的状态好多了。</MoelotlEmeticFoodPoisoningCleared>
+</LanguageData>

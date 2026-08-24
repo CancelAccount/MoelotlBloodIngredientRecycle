@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+
+# .NET build output (source project intermediate / output)
+[Bb]in/
+[Oo]bj/
+
+# Mod compiled assembly (generated from 1.6/Source)
+1.6/Assemblies/*.dll
+1.6/Assemblies/*.pdb
+
+# JetBrains Rider / IDEA
+.idea/
+*.sln.iml
+
+# OS
+Thumbs.db
+Desktop.ini

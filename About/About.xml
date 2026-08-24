@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Moelotl Corrupted Flesh Chunk Recycle 腐蚀肉块回收方案</name>
+  <author>Cancelation</author>
+  <!-- 模组名和ID名不一致是因为物品DefName和label不一致 ，此处ID为物品DefName，模组名则为物品label-->
+  <packageId>Cancelation.MoelotlBloodIngredientRecycle</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>
+  腐蚀肉块回收方案：
+  1.制成催吐药剂，可以使人物呕吐从而快速消除食物中毒，但是会降低心情
+  2.为通天鼎添加燃料：注意，炼制非赤血丹时该燃料会增加炸炉风险，反之降低
+  3.可以制成腐蚀肉糜，食用性质等同于扭曲肉，具有2阴气，喂食给僵尸会增加其煞气(需订阅僵尸扩展)
+  </description>
+  <modDependencies>
+    <li>
+      <packageId>HenTaiLoliTeam.Axolotl</packageId>
+      <displayName>MoeLotl Race</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3292351432</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>HenTaiLoliTeam.Axolotl.FactionExpand</packageId>
+      <displayName>MoeLotl Faction Expand</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3412260468</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>HenTaiLoliTeam.Axolotl</li>
+    <li>HenTaiLoliTeam.Axolotl.FactionExpand</li>
+    <li>fxz.moelotlzombie.update</li>
+  </loadAfter>
+</ModMetaData>

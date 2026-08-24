@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 催吐（Hediff） ================= -->
+  <!-- 服用催吐药剂后获得的药物反应状态：周期性触发催吐呕吐，清除食物中毒 -->
+  <HediffDef>
+    <defName>MoelotlEmeticHigh</defName>
+    <label>Emetic</label>
+    <description>A reaction to the emetic drug. The stomach contracts violently, causing repeated vomiting that expels rotted food and toxins, quickly curing food poisoning.</description>
+    <descriptionHyperlinks>
+      <ThingDef>MoelotlEmeticDrug</ThingDef>
+    </descriptionHyperlinks>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.3, 0.3)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <comps>
+      <!-- 严重度自然消退 -->
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-8</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+      <!-- 催吐逻辑comp：周期性触发催吐呕吐Job，参数在此配置 -->
+      <li Class="MoelotlBloodIngredientRecycle.HediffCompProperties_Emetic">
+        <!-- 最多触发呕吐的次数 -->
+        <maxVomitCount>2</maxVomitCount>
+        <!-- 服药到第一次呕吐的起效延迟（tick，60tick=1秒） -->
+        <firstVomitDelayTicks>120</firstVomitDelayTicks>
+        <!-- 两次呕吐之间的间隔（tick） -->
+        <vomitIntervalTicks>240</vomitIntervalTicks>
+      </li>
+    </comps>
+    <stages>
+      <!-- 恶心感：轻微意识与移动减益 -->
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.05</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

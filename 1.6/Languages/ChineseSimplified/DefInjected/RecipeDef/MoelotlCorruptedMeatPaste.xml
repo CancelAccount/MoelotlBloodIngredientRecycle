@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 制作腐蚀肉糜 -->
+  <MakeMoelotlCorruptedMeatPaste.label>制作腐蚀肉糜</MakeMoelotlCorruptedMeatPaste.label>
+  <MakeMoelotlCorruptedMeatPaste.description>将腐蚀肉块切成腐蚀肉糜。</MakeMoelotlCorruptedMeatPaste.description>
+  <MakeMoelotlCorruptedMeatPaste.jobString>正在制作腐蚀肉糜。</MakeMoelotlCorruptedMeatPaste.jobString>
+  <!-- 批量制作腐蚀肉糜 -->
+  <MakeMoelotlCorruptedMeatPasteX4.label>制作腐蚀肉糜 x4</MakeMoelotlCorruptedMeatPasteX4.label>
+  <MakeMoelotlCorruptedMeatPasteX4.description>将腐蚀肉块切成腐蚀肉糜。</MakeMoelotlCorruptedMeatPasteX4.description>
+  <MakeMoelotlCorruptedMeatPasteX4.jobString>正在批量制作腐蚀肉糜。</MakeMoelotlCorruptedMeatPasteX4.jobString>
+</LanguageData>
