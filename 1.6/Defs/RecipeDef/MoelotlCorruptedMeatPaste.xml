@@ -5,7 +5,7 @@
   <RecipeDef>
     <defName>MakeMoelotlCorruptedMeatPaste</defName>
     <label>Make corrupted meat paste</label>
-    <description>Grind corrupted flesh chunks into corrupted meat paste.</description>
+    <description>Chop the corrupted flesh chunks into the corrupted meat paste.</description>
     <jobString>Making corrupted meat paste.</jobString>
     <!-- 工作速度与技能：屠宰 -->
     <workSpeedStat>ButcheryFleshSpeed</workSpeedStat>
@@ -46,7 +46,7 @@
   <RecipeDef>
     <defName>MakeMoelotlCorruptedMeatPasteX4</defName>
     <label>Make corrupted meat paste x4</label>
-    <description>Grind corrupted flesh chunks into corrupted meat paste.</description>
+    <description>Chop the corrupted flesh chunks into the corrupted meat paste.</description>
     <jobString>Making corrupted meat paste x4.</jobString>
     <!-- 工作速度与技能：屠宰 -->
     <workSpeedStat>ButcheryFleshSpeed</workSpeedStat>
@@ -70,7 +70,6 @@
         </filter>
         <count>4</count>
       </li>
-    <!-- 原料：腐蚀肉块 -->
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>

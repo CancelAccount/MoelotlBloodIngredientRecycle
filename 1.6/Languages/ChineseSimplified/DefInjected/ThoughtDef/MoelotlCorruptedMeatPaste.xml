@@ -3,4 +3,6 @@
   <!-- 吃了腐蚀肉糜 -->
   <AteCorruptedMeatPaste.stages.0.label>吃了腐蚀肉糜</AteCorruptedMeatPaste.stages.0.label>
   <AteCorruptedMeatPaste.stages.0.description>呃，好恶心，我这辈子都没想过这玩意能成为一种食物。</AteCorruptedMeatPaste.stages.0.description>
+  <AteCookedCorruptedMeatPaste.stages.0.label>吃了烹饪过的腐蚀肉糜</AteCookedCorruptedMeatPaste.stages.0.label>
+  <AteCookedCorruptedMeatPaste.stages.0.description>味道奇怪而难以下咽，我这辈子都不想再吃第二口。</AteCookedCorruptedMeatPaste.stages.0.description>
 </LanguageData>

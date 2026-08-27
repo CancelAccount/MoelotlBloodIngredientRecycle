@@ -49,10 +49,18 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="MoelotlEmeticDefOf.cs" />
+    <Compile Include="ModLog.cs" />
     <Compile Include="Hediff\HediffCompProperties_Emetic.cs" />
     <Compile Include="Hediff\HediffComp_Emetic.cs" />
     <Compile Include="Job\JobDef_VomitEmetic.cs" />
     <Compile Include="Job\JobDriver_VomitEmetic.cs" />
+    <Compile Include="Zombie\RigorMortisRef.cs" />
+    <Compile Include="Zombie\MoelotlZombieDefOf.cs" />
+    <Compile Include="Zombie\Comp\CompProperties_FeedCorruptedMeatPaste.cs" />
+    <Compile Include="Zombie\Comp\CompFeedCorruptedMeatPaste.cs" />
+    <Compile Include="Zombie\Job\JobDriver_FeedZombieMeatPaste.cs" />
+    <Compile Include="Zombie\Hediff\HediffCompProperties_MeatPasteShaoqi.cs" />
+    <Compile Include="Zombie\Hediff\HediffComp_MeatPasteShaoqi.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

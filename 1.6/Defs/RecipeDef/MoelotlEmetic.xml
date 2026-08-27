@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- ================= 催吐药剂配方（萌螈捣药台） ================= -->
+  <!-- ================= 催吐药剂配方 ================= -->
   <RecipeDef>
     <defName>MakeMoelotlEmeticDrug</defName>
     <label>Make emetic drug</label>
@@ -13,7 +13,7 @@
     <soundWorking>Recipe_MakeStoneBlocks</soundWorking>
     <workAmount>600</workAmount>
     <allowMixingIngredients>false</allowMixingIngredients>
-    <!-- 维持x个时按+/—时每次调整数量：5 -->
+    <!-- 维持x个时按+/-时每次调整数量：5 -->
     <targetCountAdjustment>5</targetCountAdjustment>
     <!-- 制作台：萌螈捣药台 -->
     <recipeUsers>
@@ -26,7 +26,7 @@
       <Intellectual>3</Intellectual>
     </skillRequirements>
     <ingredients>
-      <!-- 主料：腐蚀肉块 -->
+      <!-- 腐蚀肉块 -->
       <li>
         <filter>
           <thingDefs>
@@ -35,7 +35,7 @@
         </filter>
         <count>5</count>
       </li>
-      <!-- 辅料：草药 -->
+      <!-- 草药 -->
       <li>
         <filter>
           <thingDefs>
@@ -57,7 +57,7 @@
     <displayPriority>0</displayPriority>
   </RecipeDef>
 
-  <!-- ================= 催吐药剂批量配方（萌螈捣药台） ================= -->
+  <!-- ================= 催吐药剂*4 ================= -->
   <RecipeDef>
     <defName>MakeMoelotlEmeticDrugX4</defName>
     <label>Make emetic drug x4</label>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Zombie extension integration: feed corrupted meat paste -->
+  <MoelotlFeedCorruptedMeatPaste>Feed zombie: {0}</MoelotlFeedCorruptedMeatPaste>
+  <MoelotlFeedZombieSelectTarget>Select a friendly zombie</MoelotlFeedZombieSelectTarget>
+  <MoelotlFeedZombieSuccess>{0} fed {1} {2} corrupted meat paste. Malevolent qi +{3}.</MoelotlFeedZombieSuccess>
+</LanguageData>

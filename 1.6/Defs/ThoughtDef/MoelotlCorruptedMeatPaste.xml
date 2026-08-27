@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 吃了腐蚀肉糜 ================= -->
+  <ThoughtDef>
+    <defName>AteCorruptedMeatPaste</defName>
+    <showBubble>true</showBubble>
+    <icon>Things/Mote/ThoughtSymbol/Food</icon>
+    <durationDays>1</durationDays>
+    <!--苦行者豁免此想法-->
+    <nullifyingTraits>
+      <li>Ascetic</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>ate corrupted meat paste</label>
+        <description>Eh, disgusting. I never thought it could be a food.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ================= 吃了烹饪过的腐蚀肉糜 ================= -->
+  <ThoughtDef>
+    <defName>AteCookedCorruptedMeatPaste</defName>
+    <showBubble>true</showBubble>
+    <icon>Things/Mote/ThoughtSymbol/Food</icon>
+    <durationDays>1</durationDays>
+    <!--苦行者豁免此想法-->
+    <nullifyingTraits>
+      <li>Ascetic</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>ate cooked corrupted meat paste</label>
+        <description>Tastes weird and yucky, I don't want to try it anymore.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

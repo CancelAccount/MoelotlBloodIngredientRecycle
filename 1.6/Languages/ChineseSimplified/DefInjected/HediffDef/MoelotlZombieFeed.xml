@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 赤血入腹（僵尸扩展联动） -->
+  <MoelotlMeatPasteZombieBuff.label>赤血入腹</MoelotlMeatPasteZombieBuff.label>
+  <MoelotlMeatPasteZombieBuff.description>摄入的血肉中含有魔化的螈力，刺激了僵尸的凶性和煞气，也因此更加噬食。</MoelotlMeatPasteZombieBuff.description>
+  <!-- 阶段0：食髓知味（严重度 < 0.5）
+       overrideLabel直接替换hediff名称；extraTooltip追加阶段效果 -->
+  <MoelotlMeatPasteZombieBuff.stages.0.overrideLabel>赤血入腹（食髓知味）</MoelotlMeatPasteZombieBuff.stages.0.overrideLabel>
+  <MoelotlMeatPasteZombieBuff.stages.0.extraTooltip>+10煞气/秒，饥饿速度×1.2。</MoelotlMeatPasteZombieBuff.stages.0.extraTooltip>
+  <!-- 阶段1：不知餍足（严重度 >= 0.5） -->
+  <MoelotlMeatPasteZombieBuff.stages.1.overrideLabel>赤血入腹（不知餍足）</MoelotlMeatPasteZombieBuff.stages.1.overrideLabel>
+  <MoelotlMeatPasteZombieBuff.stages.1.extraTooltip>+20煞气/秒，饥饿速度×1.5。</MoelotlMeatPasteZombieBuff.stages.1.extraTooltip>
+</LanguageData>

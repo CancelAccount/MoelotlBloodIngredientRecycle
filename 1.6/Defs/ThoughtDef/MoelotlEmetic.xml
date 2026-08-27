@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- ================= 吃了催吐药（Thought） ================= -->
+  <!-- ================= 吃了催吐药 ================= -->
   <!-- 服用催吐药剂后获得的负面心情记忆 -->
   <ThoughtDef>
     <defName>MoelotlEmeticThought</defName>
@@ -15,7 +15,7 @@
     </stages>
   </ThoughtDef>
 
-  <!-- ================= 呕——（Thought，情境型） ================= -->
+  <!-- ================= 呕—— ================= -->
   <!-- 催吐hediff存在期间持续产生：复用原版ThoughtWorker_Hediff，检测MoelotlEmeticHigh -->
   <ThoughtDef>
     <defName>MoelotlEmeticNauseousThought</defName>

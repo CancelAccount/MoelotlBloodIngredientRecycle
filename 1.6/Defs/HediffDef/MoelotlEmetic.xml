@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- ================= 催吐（Hediff） ================= -->
-  <!-- 服用催吐药剂后获得的药物反应状态：周期性触发催吐呕吐，清除食物中毒 -->
+  <!-- 服用催吐药剂后获得的药物反应状态：周期性触发催吐呕吐，Hediff结束后清除食物中毒 -->
   <HediffDef>
     <defName>MoelotlEmeticHigh</defName>
     <label>Emetic</label>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ================= 僵尸扩展联动：腐蚀肉糜阴气 ================= -->
+<!-- 仅当订阅僵尸扩展（Rigor Mortis）时生效：
+     给腐蚀肉糜的statBases添加RM_YinQi（阴气）2，
+     使堆放在炼尸棺材旁（阴气关联半径内）的肉糜堆可为棺材提供2点阴气（按堆叠物品计数）。 -->
+<Patch Class="PatchOperationFindMod">
+  <mods>
+    <li>MoeLotl: Rigor Mortis</li>
+  </mods>
+  <match Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="MoelotlCorruptedMeatPaste"]/statBases</xpath>
+    <value>
+      <RM_YinQi>2</RM_YinQi>
+    </value>
+  </match>
+</Patch>

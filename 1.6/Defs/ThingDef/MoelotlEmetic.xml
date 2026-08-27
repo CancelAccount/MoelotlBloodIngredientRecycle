@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- ================= 催吐药剂 ================= -->
+  <!-- ================= 催吐药剂（物品） ================= -->
   <!-- 以腐蚀肉块为原料制成的医疗药物：服用后引发呕吐，快速清除食物中毒，但会降低心情 -->
   <ThingDef ParentName="DrugPillBase">
     <defName>MoelotlEmeticDrug</defName>
@@ -36,7 +36,7 @@
       </outcomeDoers>
     </ingestible>
     <comps>
-      <!-- 药物comp：可纳入药物政策管理，无成瘾性（Forbiddable已由DrugBase基类提供，此处不重复声明） -->
+      <!-- 药物comp：可纳入药物政策管理，无成瘾性 -->
       <li Class="CompProperties_Drug">
         <listOrder>1050</listOrder>
       </li>

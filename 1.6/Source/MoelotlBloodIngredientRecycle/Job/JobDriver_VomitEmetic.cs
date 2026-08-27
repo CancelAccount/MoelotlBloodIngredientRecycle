@@ -99,6 +99,7 @@ namespace MoelotlBloodIngredientRecycle
             {
                 return;
             }
+            // 当人物存在食物中毒时，消除此hediff
             Hediff foodPoisoning = pawn.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.FoodPoisoning);
             if (foodPoisoning != null)
             {

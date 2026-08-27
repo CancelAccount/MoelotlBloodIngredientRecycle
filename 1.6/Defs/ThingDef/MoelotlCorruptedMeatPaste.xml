@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- ================= 腐蚀肉糜 ================= -->
-  <!-- 由腐蚀肉块研磨而成，食用性质等同于扭曲肉 -->
+  <!-- ================= 腐蚀肉糜（物品） ================= -->
+  <!-- 由腐蚀肉块在屠宰台制成，食用性质等同于扭曲肉 -->
   <ThingDef>
     <defName>MoelotlCorruptedMeatPaste</defName>
     <label>corrupted meat paste</label>
-    <description>A reddish paste ground from corrupted flesh chunks. It is edible, with taste and nutritional properties identical to twisted meat, and it rots over time.</description>
+    <description>A reddish paste ground from corrupted flesh chunks. It is steeped in malevolent and yin qi, tastes truly awful, and the diners had better never learn how it was made.</description>
     <thingClass>ThingWithComps</thingClass>
     <selectable>true</selectable>
     <category>Item</category>
@@ -39,13 +39,20 @@
     <thingCategories>
       <li>MeatRaw</li>
     </thingCategories>
+    <!-- 自定义合并兼容标签：只有使用了腐蚀肉糜的料理才会带上此标签，
+         使它们彼此可以堆叠，而不会与普通肉/扭曲肉料理混堆 -->
+    <ingredient>
+      <mergeCompatibilityTags>
+        <li>MoelotlCorruptedMeatPaste</li>
+      </mergeCompatibilityTags>
+    </ingredient>
     <ingestible>
       <foodType>Meat</foodType>
       <preferability>RawBad</preferability>
       <ingestEffect>EatMeat</ingestEffect>
       <ingestSound>RawMeat_Eat</ingestSound>
       <specialThoughtDirect>AteCorruptedMeatPaste</specialThoughtDirect>
-      <specialThoughtAsIngredient>AteCorruptedMeatPaste</specialThoughtAsIngredient>
+      <specialThoughtAsIngredient>AteCookedCorruptedMeatPaste</specialThoughtAsIngredient>
     </ingestible>
     <comps>
       <li Class="CompProperties_Forbiddable" />
@@ -55,6 +62,11 @@
       </li>
       <li MayRequire="Ludeon.RimWorld.Anomaly">
         <compClass>CompHarbingerTreeConsumable</compClass>
+      </li>
+      <!-- 僵尸扩展联动：喂食僵尸增加煞气（按堆叠计数）并累积"赤血入腹"Hediff严重度 -->
+      <li Class="CompProperties_FeedCorruptedMeatPaste" MayRequire="fxz.moelotlzombie.update">
+        <malevolentPerStack>10</malevolentPerStack>
+        <severityPerStack>0.01</severityPerStack>
       </li>
     </comps>
   </ThingDef>

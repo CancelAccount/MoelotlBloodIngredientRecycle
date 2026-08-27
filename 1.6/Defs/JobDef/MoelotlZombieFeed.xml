@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 喂食僵尸（Job） ================= -->
+  <!-- 腐蚀肉糜的僵尸扩展联动：殖民者拾取肉糜堆并喂给己方僵尸，消耗肉糜并增加僵尸煞气 -->
+  <JobDef>
+    <defName>Moelotl_FeedZombieMeatPaste</defName>
+    <driverClass>MoelotlBloodIngredientRecycle.JobDriver_FeedZombieMeatPaste</driverClass>
+    <reportString>feeding corrupted meat paste to TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>
