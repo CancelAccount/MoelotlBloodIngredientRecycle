@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- 僵尸扩展联动：喂食腐蚀肉糜 -->
-  <MoelotlFeedCorruptedMeatPaste>喂食僵尸：{0}</MoelotlFeedCorruptedMeatPaste>
+  <MoelotlFeedCorruptedMeatPaste_All>给僵尸喂食所有：{0}</MoelotlFeedCorruptedMeatPaste_All>
+  <MoelotlFeedCorruptedMeatPaste_Count>给僵尸喂食指定数量…</MoelotlFeedCorruptedMeatPaste_Count>
+  <MoelotlFeedCorruptedMeatPaste_CountDialog>喂食数量：{0}</MoelotlFeedCorruptedMeatPaste_CountDialog>
   <MoelotlFeedZombieSelectTarget>选择一具己方僵尸</MoelotlFeedZombieSelectTarget>
   <MoelotlFeedZombieSuccess>{0} 给 {1} 喂食了 {2} 份腐蚀肉糜，煞气 +{3}。</MoelotlFeedZombieSuccess>
 </LanguageData>

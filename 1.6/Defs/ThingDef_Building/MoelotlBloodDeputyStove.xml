@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 血煞炉（独立血炉建筑） ================= -->
+  <!-- 继承萌螈普通副炉的燃料点数体系（RefineFuelCount 容量10），
+       只装血煞材料与阴气材料，与普通返魂炉并存、互斥。
+       美术过渡期复用萌螈返魂炉贴图，后续替换为血煞风格独立贴图。 -->
+  <ThingDef ParentName="Axolotl_AlchemyBuilding">
+    <defName>Moelotl_BloodDeputyStove</defName>
+    <label>Blood Fiend Furnace</label>
+    <description>A deputy furnace tainted by blood sect arts. It burns more unstable yin materials to speed up pill refining, but it risks going out of control for pills with opposite materials.</description>
+    <descriptionHyperlinks>
+      <ThingDef>Axolotl_AlchemyStove_Neolithic</ThingDef>
+      <ThingDef>Axolotl_BloodIngredient</ThingDef>
+      <ThingDef MayRequire="fxz.moelotlzombie.update">RM_OvercastWood</ThingDef>
+      <ThingDef MayRequire="fxz.moelotlzombie.update">RM_InsectBlood</ThingDef>
+      <ThingDef MayRequire="fxz.moelotlzombie.update">AxoZombieTailE</ThingDef>
+    </descriptionHyperlinks>
+    <thingClass>MoelotlBloodIngredientRecycle.Building_BloodDeputyStove</thingClass>
+    <graphicData>
+      <!-- 现已使用独立贴图：CutoutComplex + mask（_north_m）使石料区域随建造材料变色，
+           血纹/装饰等固定细节在mask G通道涂黑保持原色 -->
+      <texPath>Moelotl_Buildings/MoelotlBloodDeputyStove</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(3.5, 3.5)</drawSize>
+      <drawOffset>(0, 0, +0.3)</drawOffset>
+      <shadowData>
+        <volume>(0.75, 0.35, 0.33)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <rotatable>false</rotatable>
+    <size>(3, 3)</size>
+    <building>
+      <!-- 基类实现IStoreSettingsParent；不配置fixedStorageSettings（父级无硬约束，
+           GetParentStoreSettings返回null，装填不会被父级空filter拦截），
+           defaultStorageSettings列出8种血煞燃料，供玩家在存储标签页筛选装填类型 -->
+      <defaultStorageSettings>
+        <filter>
+          <thingDefs>
+            <!-- 腐蚀肉块（FactionExpand，硬依赖） -->
+            <li>Axolotl_BloodIngredient</li>
+            <!-- 僵尸扩展阴气材料（软依赖，缺席时自动跳过） -->
+            <li MayRequire="fxz.moelotlzombie.update">RM_OvercastWood</li>
+            <li MayRequire="fxz.moelotlzombie.update">RM_InsectBlood</li>
+            <li MayRequire="fxz.moelotlzombie.update">AxoZombieTailA</li>
+            <li MayRequire="fxz.moelotlzombie.update">AxoZombieTailB</li>
+            <li MayRequire="fxz.moelotlzombie.update">AxoZombieTailC</li>
+            <li MayRequire="fxz.moelotlzombie.update">AxoZombieTailD</li>
+            <li MayRequire="fxz.moelotlzombie.update">AxoZombieTailE</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+      <buildingTags>
+        <li>Production</li>
+      </buildingTags>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <statBases>
+      <WorkToBuild>10000</WorkToBuild>
+      <Mass>40</Mass>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <canOverlapZones>false</canOverlapZones>
+    <blockLight>false</blockLight>
+    <blockWind>false</blockWind>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.8</fillPercent>
+    <tickerType>Normal</tickerType>
+    <designationCategory>Production</designationCategory>
+    <researchPrerequisites>
+      <!-- XML继承会追加子节点的li到父类Axolotl_AlchemyBuilding已有列表上，
+           父类已含Axolotl_Research_Alchemy，这里只写父类没有的血教研究即可 -->
+      <li>Axolotl_Research_BloodCult</li>
+    </researchPrerequisites>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>100</costStuffCount>
+    <costList>
+      <Steel>50</Steel>
+    </costList>
+    <placeWorkers>
+      <li>Axolotl.PlaceWorker_ShowConnectLineWithAlst</li>
+    </placeWorkers>
+    <inspectorTabs>
+      <li>MoelotlBloodIngredientRecycle.ITab_BloodDeputyStove</li>
+    </inspectorTabs>
+    <pathCost>100</pathCost>
+    <modExtensions>
+      <!-- 血煞炉的燃料点数体系（RefineFuelCount 容量10） -->
+      <li Class="Axolotl.ModExtension_DeputyStove_Parms_Neolithic">
+        <refineFuelAmountMax>10</refineFuelAmountMax>
+      </li>
+      <!-- 血煞炉的燃料定义 -->
+      <li Class="MoelotlBloodIngredientRecycle.ModExtension_BloodFuel">
+        <!-- 腐蚀肉块每块燃料值 -->
+        <chunkFuelPerPiece>0.5</chunkFuelPerPiece>
+        <fuelDefs>
+          <!-- 阴沉木/虫血/五种僵尸尾巴的燃料值 -->
+          <li MayRequire="fxz.moelotlzombie.update">
+            <def>RM_OvercastWood</def>
+            <fuelPerPiece>0.1</fuelPerPiece>
+          </li>
+          <li MayRequire="fxz.moelotlzombie.update">
+            <def>RM_InsectBlood</def>
+            <fuelPerPiece>0.5</fuelPerPiece>
+          </li>
+          <li MayRequire="fxz.moelotlzombie.update">
+            <def>AxoZombieTailA</def>
+            <fuelPerPiece>1.0</fuelPerPiece>
+          </li>
+          <li MayRequire="fxz.moelotlzombie.update">
+            <def>AxoZombieTailB</def>
+            <fuelPerPiece>2.0</fuelPerPiece>
+          </li>
+          <li MayRequire="fxz.moelotlzombie.update">
+            <def>AxoZombieTailC</def>
+            <fuelPerPiece>3.0</fuelPerPiece>
+          </li>
+          <li MayRequire="fxz.moelotlzombie.update">
+            <def>AxoZombieTailD</def>
+            <fuelPerPiece>4.0</fuelPerPiece>
+          </li>
+          <li MayRequire="fxz.moelotlzombie.update">
+            <def>AxoZombieTailE</def>
+            <fuelPerPiece>10.0</fuelPerPiece>
+          </li>
+        </fuelDefs>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ================= 血煞炉装填工作 ================= -->
+  <WorkGiverDef>
+    <defName>Moelotl_FillBloodDeputyStove</defName>
+    <label>fill Blood Fiend Furnace</label>
+    <giverClass>MoelotlBloodIngredientRecycle.WorkGiver_FillBloodDeputyStove</giverClass>
+    <workType>Hauling</workType>
+    <verb>fill</verb>
+    <gerund>filling</gerund>
+    <priorityInType>150</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <!-- 可以由机械体完成 -->
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>Moelotl_FillBloodDeputyStove</defName>
+    <driverClass>MoelotlBloodIngredientRecycle.JobDriver_FillBloodDeputyStove</driverClass>
+    <reportString>filling TargetA.</reportString>
+    <suspendable>false</suspendable>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

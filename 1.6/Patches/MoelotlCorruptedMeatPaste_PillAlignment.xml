@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ================= 丹药阵营标记 ================= -->
+<!-- 邪道丹药（赤血丹/夜叉珍珠）豁免血炉带来的riskyPercent风险项；
+     摆放错误仍按原版炸炉判定。未挂载标记的丹药默认视为正道。 -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Axolotl_LotlqiPellet"]/comps</xpath>
+    <value>
+      <li Class="MoelotlBloodIngredientRecycle.CompProperties_PillAlignment">
+        <isEvilPill>false</isEvilPill>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Axolotl_ReversalMeridianPill"]/comps</xpath>
+    <value>
+      <li Class="MoelotlBloodIngredientRecycle.CompProperties_PillAlignment">
+        <isEvilPill>false</isEvilPill>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Axolotl_CrimsonBloodPill"]/comps</xpath>
+    <value>
+      <li Class="MoelotlBloodIngredientRecycle.CompProperties_PillAlignment" MayRequire="HenTaiLoliTeam.Axolotl.FactionExpand">
+        <isEvilPill>true</isEvilPill>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Axolotl_YakshaPearl"]/comps</xpath>
+    <value>
+      <li Class="MoelotlBloodIngredientRecycle.CompProperties_PillAlignment" MayRequire="fxz.moelotlzombie.update">
+        <isEvilPill>true</isEvilPill>
+      </li>
+    </value>
+  </Operation>
+</Patch>

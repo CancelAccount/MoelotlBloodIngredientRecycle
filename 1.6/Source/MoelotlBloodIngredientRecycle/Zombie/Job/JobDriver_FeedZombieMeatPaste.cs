@@ -89,6 +89,12 @@ namespace MoelotlBloodIngredientRecycle
             interact.initAction = delegate
             {
                 pawn.pather.StopDead();
+                // 让目标僵尸原地等待（面向喂食者），避免喂食期间乱跑
+                Pawn zombie = Zombie;
+                if (zombie != null)
+                {
+                    PawnUtility.ForceWait(zombie, InteractingTicks, pawn, false, false);
+                }
             };
             interact.tickAction = delegate
             {
@@ -102,14 +108,16 @@ namespace MoelotlBloodIngredientRecycle
 
 
         /// <summary>
-        /// 喂食生效：销毁携带的整堆肉糜，按堆叠数增加僵尸煞气并提示玩家
+        /// 喂食生效：销毁携带的肉糜堆，按堆叠数增加僵尸煞气、挂载Hediff并提示玩家
         /// </summary>
         private void FeedAction()
         {
             if (pawn.IsCarryingThing(MeatPaste))
             {
                 int count = MeatPaste.stackCount;
+                // 销毁前先取出配置，避免销毁后 MeatPaste 失效导致读取失败
                 float malevolentPerStack = Props?.malevolentPerStack ?? 0f;
+                float severityPerStack = Props?.severityPerStack ?? 0f;
                 pawn.carryTracker.DestroyCarriedThing();
                 if (count > 0 && malevolentPerStack > 0f)
                 {
@@ -118,14 +126,11 @@ namespace MoelotlBloodIngredientRecycle
                     if (zombie != null)
                     {
                         RigorMortisRef.ChangeMalevolent(zombie, amount);
+                        Messages.Message("MoelotlFeedZombieSuccess".Translate(
+                                pawn.LabelShort, zombie.LabelShort, count, amount),
+                            zombie, MessageTypeDefOf.PositiveEvent, false);
                         // 累积"赤血入腹"Hediff严重度（每单位 +1%，持续增长煞气）
-                        AddOrRefreshMeatPasteBuff(zombie, count);
-                        if (PawnUtility.ShouldSendNotificationAbout(zombie))
-                        {
-                            Messages.Message("MoelotlFeedZombieSuccess".Translate(
-                                    pawn.LabelShort, zombie.LabelShort, count, amount),
-                                zombie, MessageTypeDefOf.PositiveEvent, false);
-                        }
+                        AddOrRefreshMeatPasteBuff(zombie, count, severityPerStack);
                     }
                 }
             }
@@ -137,14 +142,15 @@ namespace MoelotlBloodIngredientRecycle
         /// </summary>
         /// <param name="zombie">目标僵尸</param>
         /// <param name="count">本次喂食消耗的肉糜数量</param>
-        private void AddOrRefreshMeatPasteBuff(Pawn zombie, int count)
+        /// <param name="severityPerStack">每单位肉糜增加的Hediff严重度（已提前取出）</param>
+        private void AddOrRefreshMeatPasteBuff(Pawn zombie, int count, float severityPerStack)
         {
             HediffDef buffDef = DefDatabase<HediffDef>.GetNamedSilentFail(MeatPasteBuffDefName);
             if (buffDef == null)
             {
                 return;
             }
-            float severityAdd = count * (Props?.severityPerStack ?? 0f);
+            float severityAdd = count * severityPerStack;
             if (severityAdd <= 0f)
             {
                 return;

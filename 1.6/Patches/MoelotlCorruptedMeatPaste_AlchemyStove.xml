@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ================= 血煞燃料数值配置 ================= -->
+<!-- 数值基于萌螈丹炉实际公式（注释与实际不一致），萌螈修复公式后需重新评估。
+     MTB公式：RoundToInt(baseMTB - stoveErrorCost×错误数/炉总数 - bloodRiskCost×n_blood/炉总数) -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Axolotl_AlchemyStove_Neolithic"]/modExtensions</xpath>
+    <value>
+      <li Class="MoelotlBloodIngredientRecycle.ModExtension_CorruptedMeatPasteFuel">
+        <speedPerBloodStove>0.125</speedPerBloodStove>
+        <baseMTB>135</baseMTB>
+        <stoveErrorCost>45</stoveErrorCost>
+        <bloodRiskCost>45</bloodRiskCost>
+      </li>
+    </value>
+  </Operation>
+</Patch>

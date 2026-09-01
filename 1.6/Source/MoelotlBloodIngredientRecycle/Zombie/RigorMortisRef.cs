@@ -73,7 +73,55 @@ namespace MoelotlBloodIngredientRecycle
             }
             catch (Exception e)
             {
-                ModLog.Warning("调用僵尸扩展 ChangeMalevolent 失败: " + e);
+                ModLog.Warning("调用僵尸扩展 ChangeMalevolent（增加煞气） 失败: " + e);
+            }
+        }
+
+        /// <summary>缓存的僵尸核心Comp类型（首次使用时反射获取）</summary>
+        private static Type zombieCompType;
+
+        /// <summary>缓存的StartBegForFood方法信息（首次使用时反射获取）</summary>
+        private static MethodInfo startBegForFoodMethod;
+
+        /// <summary>
+        /// 触发僵尸的乞食行为（反射调用 RigorMortis.CompYinAndMalevolent.StartBegForFood）。
+        /// 僵尸扩展未激活或调用失败时静默忽略；是否满足乞食条件由僵尸扩展内部判定。
+        /// </summary>
+        /// <param name="zombie">目标僵尸</param>
+        public static void StartBegForFood(Pawn zombie)
+        {
+            if (!IsActive || zombie == null || zombie.AllComps == null)
+            {
+                return;
+            }
+            try
+            {
+                if (zombieCompType == null)
+                {
+                    zombieCompType = GenTypes.GetTypeInAnyAssembly("RigorMortis.CompYinAndMalevolent");
+                    if (zombieCompType == null)
+                    {
+                        return;
+                    }
+                }
+                ThingComp zombieComp = zombie.AllComps.FirstOrDefault(c => c.GetType() == zombieCompType);
+                if (zombieComp == null)
+                {
+                    return;
+                }
+                if (startBegForFoodMethod == null)
+                {
+                    startBegForFoodMethod = zombieCompType.GetMethod("StartBegForFood", BindingFlags.Public | BindingFlags.Instance);
+                    if (startBegForFoodMethod == null)
+                    {
+                        return;
+                    }
+                }
+                startBegForFoodMethod.Invoke(zombieComp, null);
+            }
+            catch (Exception e)
+            {
+                ModLog.Warning("调用僵尸扩展 StartBegForFood 失败: " + e);
             }
         }
     }

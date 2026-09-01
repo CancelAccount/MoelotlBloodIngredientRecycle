@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ================= 主炉关联建造命令：加入血煞炉 ================= -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Axolotl_AlchemyStove_Neolithic"]/building/relatedBuildCommands</xpath>
+    <value>
+      <li>Moelotl_BloodDeputyStove</li>
+    </value>
+  </Operation>
+</Patch>

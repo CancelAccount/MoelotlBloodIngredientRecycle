@@ -5,7 +5,7 @@ namespace MoelotlBloodIngredientRecycle
     /// <summary>
     /// "赤血入腹"Hediff的持续煞气增长Comp：
     /// 每60tick（1秒）为僵尸增加额外煞气；严重度达到分界值后进入阶段2（更多煞气）。
-    /// 副作用（饥饿加速）由HediffDef的stage配置提供，本Comp只负责煞气增长。
+    /// 严重度归零移除时触发僵尸乞食行为（见 CompPostPostRemoved）。
     /// </summary>
     public class HediffComp_MeatPasteShaoqi : HediffComp
     {
@@ -25,6 +25,19 @@ namespace MoelotlBloodIngredientRecycle
                     ? Props.malevolentPerSecondStage2
                     : Props.malevolentPerSecondStage1;
                 RigorMortisRef.ChangeMalevolent(parent.pawn, amount);
+            }
+        }
+
+        /// <summary>
+        /// hediff 移除（严重度归零自然消退）时触发：让僵尸尝试乞食。
+        /// 是否满足乞食条件由僵尸扩展 StartBegForFood 内部判定。
+        /// </summary>
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            if (RigorMortisRef.IsZombie(parent.pawn))
+            {
+                RigorMortisRef.StartBegForFood(parent.pawn);
             }
         }
     }

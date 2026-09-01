@@ -64,8 +64,8 @@
         <compClass>CompHarbingerTreeConsumable</compClass>
       </li>
       <!-- 僵尸扩展联动：喂食僵尸增加煞气（按堆叠计数）并累积"赤血入腹"Hediff严重度 -->
-      <li Class="CompProperties_FeedCorruptedMeatPaste" MayRequire="fxz.moelotlzombie.update">
-        <malevolentPerStack>10</malevolentPerStack>
+      <li Class="MoelotlBloodIngredientRecycle.CompProperties_FeedCorruptedMeatPaste" MayRequire="fxz.moelotlzombie.update">
+        <malevolentPerStack>5</malevolentPerStack>
         <severityPerStack>0.01</severityPerStack>
       </li>
     </comps>

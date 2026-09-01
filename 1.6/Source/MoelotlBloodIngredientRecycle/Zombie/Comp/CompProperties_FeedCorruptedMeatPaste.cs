@@ -9,7 +9,7 @@ namespace MoelotlBloodIngredientRecycle
     public class CompProperties_FeedCorruptedMeatPaste : CompProperties
     {
         /// <summary>每堆叠（个）肉糜为僵尸增加的煞气值</summary>
-        public float malevolentPerStack = 10f;
+        public float malevolentPerStack = 5f;
 
         /// <summary>每堆叠（个）肉糜增加的"赤血入腹"Hediff严重度</summary>
         public float severityPerStack = 0.01f;

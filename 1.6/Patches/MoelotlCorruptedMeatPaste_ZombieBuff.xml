@@ -2,59 +2,59 @@
 <!-- ================= 僵尸扩展联动：赤血入腹（Hediff） ================= -->
 <!-- 仅当订阅僵尸扩展（Rigor Mortis）时生效：
      喂食腐蚀肉糜后为僵尸添加本Hediff，严重度每单位肉糜 +1%（见ThingDef的severityPerStack）。
-     效果：每秒持续增长煞气（阶段1 +10/s，阶段2 +20/s）+ 饥饿速度加快（×1.2 / ×1.5）。
+     效果：每秒持续增长煞气（阶段1 +10/s，阶段2 +20/s）；严重度归零移除时触发僵尸乞食行为。
      严重度每天 -2 自然消退，归零后自动移除；stage的minSeverity与本文件下方备注保持同步。 -->
 <!-- 注意：PatchOperationFindMod按mod名称（About.xml的name字段）精确匹配，而非packageId -->
-<Patch Class="PatchOperationFindMod">
-  <mods>
-    <li>MoeLotl: Rigor Mortis</li>
-  </mods>
-  <match Class="PatchOperationAdd">
-    <xpath>/Defs</xpath>
-    <value>
-      <HediffDef>
-        <defName>MoelotlMeatPasteZombieBuff</defName>
-        <label>crimson blood feast</label>
-        <description>The crimson meat paste settles in the zombie's gut, driving it into a feeding frenzy. Malevolent qi continuously grows while hunger accelerates. Savoring: +10 malevolent qi per second, hunger x1.2. Insatiable: +20 malevolent qi per second, hunger x1.5.</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <everCurableByItem>false</everCurableByItem>
-        <!-- 显示为红色 -->
-        <defaultLabelColor>(178, 34, 34)</defaultLabelColor>
-        <scenarioCanAdd>false</scenarioCanAdd>
-        <initialSeverity>0.01</initialSeverity>
-        <maxSeverity>1</maxSeverity>
-        <comps>
-          <!-- 持续煞气增长 -->
-          <li Class="MoelotlBloodIngredientRecycle.HediffCompProperties_MeatPasteShaoqi">
-            <malevolentPerSecondStage1>10</malevolentPerSecondStage1>
-            <malevolentPerSecondStage2>20</malevolentPerSecondStage2>
-            <stage2MinSeverity>0.5</stage2MinSeverity>
-          </li>
-          <!-- 自然消退：严重度每天 -2，归零自动移除 -->
-          <li Class="HediffCompProperties_SeverityPerDay">
-            <severityPerDay>-2</severityPerDay>
-            <showHoursToRecover>true</showHoursToRecover>
-          </li>
-        </comps>
-        <stages>
-          <!-- 阶段1：食髓知味（严重度 < 0.5）。
-               用overrideLabel直接替换主名显示（若用label会以"主名(阶段名)"括号形式追加），
-               extraTooltip追加在主描述之后，随严重度切阶段 -->
-          <li>
-            <overrideLabel>crimson blood feast (savoring)</overrideLabel>
-            <minSeverity>0</minSeverity>
-            <hungerRateFactor>1.2</hungerRateFactor>
-            <extraTooltip>+10 malevolent qi per second, hunger rate x1.2.</extraTooltip>
-          </li>
-          <!-- 阶段2：不知餍足（严重度 >= 0.5，minSeverity需与comp的stage2MinSeverity同步） -->
-          <li>
-            <overrideLabel>crimson blood feast (insatiable)</overrideLabel>
-            <minSeverity>0.5</minSeverity>
-            <hungerRateFactor>1.5</hungerRateFactor>
-            <extraTooltip>+20 malevolent qi per second, hunger rate x1.5.</extraTooltip>
-          </li>
-        </stages>
-      </HediffDef>
-    </value>
-  </match>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>MoeLotl: Rigor Mortis</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs</xpath>
+      <value>
+        <HediffDef>
+          <defName>MoelotlMeatPasteZombieBuff</defName>
+          <label>crimson blood feast</label>
+          <description>The crimson meat paste settles in the zombie's gut, driving it into a feeding frenzy. Malevolent qi continuously grows. </description>
+          <hediffClass>HediffWithComps</hediffClass>
+          <everCurableByItem>false</everCurableByItem>
+          <!-- 显示为红色 -->
+          <defaultLabelColor>(178, 34, 34)</defaultLabelColor>
+          <scenarioCanAdd>false</scenarioCanAdd>
+          <initialSeverity>0.01</initialSeverity>
+          <maxSeverity>1</maxSeverity>
+          <comps>
+            <!-- 持续煞气增长 -->
+            <li Class="MoelotlBloodIngredientRecycle.HediffCompProperties_MeatPasteShaoqi">
+              <malevolentPerSecondStage1>10</malevolentPerSecondStage1>
+              <malevolentPerSecondStage2>20</malevolentPerSecondStage2>
+              <stage2MinSeverity>0.5</stage2MinSeverity>
+            </li>
+            <!-- 自然消退：严重度每天 -2，归零自动移除 -->
+            <li Class="HediffCompProperties_SeverityPerDay">
+              <severityPerDay>-2</severityPerDay>
+              <showHoursToRecover>true</showHoursToRecover>
+            </li>
+          </comps>
+          <stages>
+            <!-- 阶段1：食髓知味（严重度 < 0.5）。
+                 用overrideLabel直接替换主名显示（若用label会以"主名(阶段名)"括号形式追加），
+                 extraTooltip追加在主描述之后，随严重度切阶段 -->
+            <li>
+              <overrideLabel>crimson blood feast (savoring)</overrideLabel>
+              <minSeverity>0</minSeverity>
+              <extraTooltip>+10 malevolent qi per second.</extraTooltip>
+            </li>
+            <!-- 阶段2：不知餍足（严重度 >= 0.5，minSeverity需与comp的stage2MinSeverity同步） -->
+            <li>
+              <overrideLabel>crimson blood feast (insatiable)</overrideLabel>
+              <minSeverity>0.5</minSeverity>
+              <extraTooltip>+20 malevolent qi per second.</extraTooltip>
+            </li>
+          </stages>
+        </HediffDef>
+      </value>
+    </match>
+  </Operation>
 </Patch>

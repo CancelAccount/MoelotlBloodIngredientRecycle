@@ -39,8 +39,24 @@
       <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Axolotl">
+      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\3292351432\1.6\Assemblies\Axolotl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="System" />
@@ -61,6 +77,20 @@
     <Compile Include="Zombie\Job\JobDriver_FeedZombieMeatPaste.cs" />
     <Compile Include="Zombie\Hediff\HediffCompProperties_MeatPasteShaoqi.cs" />
     <Compile Include="Zombie\Hediff\HediffComp_MeatPasteShaoqi.cs" />
+    <Compile Include="AlchemyStove\MoelotlAlchemyDefOf.cs" />
+    <Compile Include="AlchemyStove\Pill\CompProperties_PillAlignment.cs" />
+    <Compile Include="AlchemyStove\Pill\CompPillAlignment.cs" />
+    <Compile Include="AlchemyStove\ModExtension_BloodFuel.cs" />
+    <Compile Include="AlchemyStove\ModExtension_CorruptedMeatPasteFuel.cs" />
+    <Compile Include="AlchemyStove\BloodFuelUtility.cs" />
+    <Compile Include="AlchemyStove\Building_BloodDeputyStove.cs" />
+    <Compile Include="AlchemyStove\ITab_BloodDeputyStove.cs" />
+    <Compile Include="AlchemyStove\Fill\WorkGiver_FillBloodDeputyStove.cs" />
+    <Compile Include="AlchemyStove\Fill\JobDriver_FillBloodDeputyStove.cs" />
+    <Compile Include="AlchemyStove\AlchemyStoveBloodFuelHelper.cs" />
+    <Compile Include="AlchemyStove\HarmonyInit.cs" />
+    <Compile Include="AlchemyStove\Patch_AlchemyStoveConnect.cs" />
+    <Compile Include="AlchemyStove\Patch_AlchemyStoveFuel.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
