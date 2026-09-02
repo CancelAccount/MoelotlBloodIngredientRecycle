@@ -3,7 +3,7 @@
   <!-- 主菜单滚动提示（简体中文覆盖）：键为 MoelotlBIRecycle_GameTips.tips.索引，条数须与
        1.6/Defs/TipSetDefs/MoelotlTips.xml 中英文默认文本一一对应 -->
   <!-- EN: Refining pills with the Blood Furnace improves efficiency - yet if a pill's nature runs counter to the furnace, an explosion may happen regardless. -->
-  <MoelotlBIR_GameTips.tips.0>使用血煞炉炼制丹药可以提高效率，但若丹药性质与血炉相冲，则无论如何都有可能炸炉。</MoelotlBIRecycle_GameTips.tips.0>
+  <MoelotlBIR_GameTips.tips.0>使用血煞炉炼制丹药可以提高效率，但若丹药性质与血炉相冲，则无论如何都可能发生意外。</MoelotlBIR_GameTips.tips.0>
   <!-- EN: It is said there is a folk remedy: blend herbs with things used to defile corpses to brew a draught that quickly cures food poisoning. No patient who has tried it is willing to take it twice. -->
   <MoelotlBIR_GameTips.tips.1>传言民间有一偏方：以邪修亵渎尸体之物辅以草药，可制成快速治疗食物中毒的汤剂，但尝试过的病患无人愿意再次服用。</MoelotlBIR_GameTips.tips.1>
 </LanguageData>
