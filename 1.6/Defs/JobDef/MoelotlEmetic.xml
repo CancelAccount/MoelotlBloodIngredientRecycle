@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- ================= 呕吐中（Job） ================= -->
-  <!-- 催吐药剂引发的呕吐任务：区别于原版Vomit，呕吐结束后清除食物中毒 -->
+  <!-- 翻江酊引发的呕吐任务：区别于原版Vomit，呕吐结束后清除食物中毒 -->
   <JobDef Class="MoelotlBloodIngredientRecycle.JobDef_VomitEmetic">
     <defName>MoelotlEmeticVomit</defName>
     <driverClass>MoelotlBloodIngredientRecycle.JobDriver_VomitEmetic</driverClass>

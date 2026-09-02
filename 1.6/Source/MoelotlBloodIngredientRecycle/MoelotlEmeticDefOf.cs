@@ -11,7 +11,7 @@ namespace MoelotlBloodIngredientRecycle
     [DefOf]
     public static class MoelotlEmeticDefOf
     {
-        /// <summary>催吐药剂（物品）</summary>
+        /// <summary>翻江酊（物品）</summary>
         public static ThingDef MoelotlEmeticDrug;
 
         /// <summary>催吐（Hediff）</summary>

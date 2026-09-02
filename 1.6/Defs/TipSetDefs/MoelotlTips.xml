@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 主菜单滚动提示（Tips） ================= -->
+  <!-- 机制：Verse.GameplayTipWindow 会自动合并【所有】TipSetDef 的 tips，
+       显示在主菜单背景画面，每 17.5 秒轮播一条，无需 patch 原版。
+       多语言：本文件为英文默认文本（English 语言直接显示）；
+       简体中文覆盖在 Languages/ChineseSimplified/DefInjected/TipSetDef/Moelotl_GameTips.xml
+       按索引键（Moelotl_GameTips.tips.N）注入，条数须与本文件一致。 -->
+  <TipSetDef>
+    <defName>MoelotlBIR_GameTips</defName>
+    <tips>
+      <!-- 中文：使用血煞炉炼制丹药可以提高效率，但若丹药性质与血炉相冲，则无论如何都有可能炸炉。 -->
+      <li>Refining pills with the Blood Furnace improves efficiency - yet if a pill's nature runs counter to the furnace, an explosion may happen regardless.</li>
+      <!-- 中文：传言民间有一偏方：用邪修亵渎尸体之物混以草药，可制成快速治疗食物中毒的汤剂，但尝试过的病患无人愿意再次服用。 -->
+      <li>It is said there is a folk remedy: blend herbs with things used to defile corpses to brew a draught that quickly cures food poisoning. No patient who has tried it is willing to take it twice.</li>
+    </tips>
+  </TipSetDef>
+</Defs>

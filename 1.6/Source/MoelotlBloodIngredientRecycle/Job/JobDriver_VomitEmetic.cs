@@ -8,7 +8,7 @@ namespace MoelotlBloodIngredientRecycle
     /// <summary>
     /// 催吐呕吐JobDriver：小人原地呕吐，呕吐结束后清除食物中毒。
     /// 主体逻辑参照原版JobDriver_Vomit（呕吐物、食物量消耗、特效音效一致），
-    /// 差异点：呕吐完成时移除小人身上的食物中毒Hediff（催吐药剂的核心疗效）。
+    /// 差异点：呕吐完成时移除小人身上的食物中毒Hediff（翻江酊的核心疗效）。
     /// </summary>
     public class JobDriver_VomitEmetic : JobDriver
     {
@@ -76,7 +76,7 @@ namespace MoelotlBloodIngredientRecycle
                 ticksLeft -= delta;
                 if (ticksLeft <= 0)
                 {
-                    // 呕吐结束：清除食物中毒（催吐药剂疗效）
+                    // 呕吐结束：清除食物中毒（翻江酊疗效）
                     RemoveFoodPoisoning();
                     ReadyForNextToil();
                     TaleRecorder.RecordTale(TaleDefOf.Vomited, new object[]

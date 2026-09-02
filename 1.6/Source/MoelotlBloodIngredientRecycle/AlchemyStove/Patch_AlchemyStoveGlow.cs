@@ -6,9 +6,8 @@ using Verse;
 namespace MoelotlBloodIngredientRecycle
 {
     /// <summary>
-    /// 补丁④：DrawStoveGlow Prefix（skip original）。
-    /// 血煞生效（主炉已连接血煞炉）时，主炉燃烧的火焰标志替换为血煞红色火焰贴图；
-    /// 无血煞炉时原样放行（返回true走原版白色火焰）。
+    /// 血煞生效（主炉已连接血煞炉）时，主炉燃烧的火焰标志替换为血焰贴图；
+    /// 无血煞炉时原样放行（返回true走原版火焰）。
     /// </summary>
     [HarmonyPatch(typeof(Building_AlchemyStove_Neolithic), "DrawStoveGlow")]
     public static class Patch_AlchemyStoveGlow

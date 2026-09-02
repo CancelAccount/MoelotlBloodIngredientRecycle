@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- ================= 催吐药剂（物品） ================= -->
+  <!-- ================= 翻江酊（物品） ================= -->
   <!-- 以腐蚀肉块为原料制成的医疗药物：服用后引发呕吐，快速清除食物中毒，但会降低心情 -->
   <ThingDef ParentName="DrugPillBase">
     <defName>MoelotlEmeticDrug</defName>
@@ -13,9 +13,9 @@
     </descriptionHyperlinks>
     <possessionCount>5</possessionCount>
     <graphicData>
-      <!-- 贴图暂借用萌螈血丹（依赖模组内），后续可替换为本模组独立贴图 -->
-      <texPath>AFE_Item/Axolotl_CrimsonBloodPill</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <!-- 按堆叠数切换贴图：MoelotlEmetic_0（1份）/ _1（中间）/ _2（满堆） -->
+      <texPath>Moelotl_Item/MoelotlEmetic</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <socialPropernessMatters>false</socialPropernessMatters>
     <rotatable>false</rotatable>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- ================= 催吐药剂配方 ================= -->
+  <!-- ================= 翻江酊配方 ================= -->
   <RecipeDef>
     <defName>MakeMoelotlEmeticDrug</defName>
     <label>Make emetic drug</label>
@@ -57,7 +57,7 @@
     <displayPriority>0</displayPriority>
   </RecipeDef>
 
-  <!-- ================= 催吐药剂*4 ================= -->
+  <!-- ================= 翻江酊*4 ================= -->
   <RecipeDef>
     <defName>MakeMoelotlEmeticDrugX4</defName>
     <label>Make emetic drug x4</label>

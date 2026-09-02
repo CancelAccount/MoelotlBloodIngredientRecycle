@@ -6,7 +6,7 @@
 
 ---
 
-## 1. 血煞炉建筑（优先级：高）—— 需 2 张图（主图 + mask）
+## 1. 血煞炉建筑—— 需 2 张图（主图 + mask）
 
 | 项目 | 内容 |
 |---|---|
@@ -38,7 +38,7 @@ mask 通道约定（CutoutComplex）：
 
 ---
 
-## 2. 红色火焰特效（新增，优先级：高）—— 血煞炉生效时主炉火焰变红
+## 2. 红色火焰特效
 
 | 项目 | 内容 |
 |---|---|
@@ -63,27 +63,28 @@ mask 通道约定（CutoutComplex）：
 |---|---|
 | 引用位置 | `1.6/Defs/ThingDef/MoelotlCorruptedMeatPaste.xml` L36 |
 | 当前借用 | `AFE_Item/Axolotl_BloodIngredient`（派系扩展·腐蚀肉块） |
-| 建议路径 | `1.6/Textures/Moelotl_Item/MoelotlCorruptedMeatPaste.png` |
-| 数量 | 1 张（256×256）；可选 4 张（`_1` ~ `_4`） |
+| 建议路径 | `1.6/Textures/Moelotl_Item/MoelotlCorruptedMeatPaste_0.png` / `_1` / `_2` |
+| 数量 | 1 张（256×256）；可选 3 张（`_0` ~ `_2`） |
 | 绘制要点 | 糊状肉糜团，暗红偏紫、带黏液光泽 |
 
 **技术说明**：def 用 `Graphic_StackCount`。
-- 只放 1 张无后缀图：所有堆叠数都用它（最简单，现状做法）。
-- 画 `_1/_2/_3` 三张：1 个 → 满堆，引擎按堆叠数自动切换。
+- 后缀同样从 `_0` 起（0 基）：`_0`=1 份、`_1`=中间量、`_2`=满堆。
 
 ---
 
-## 4. 催吐药剂（优先级：低）
+## 4. 翻江酊
 
 | 项目 | 内容 |
 |---|---|
-| 引用位置 | `1.6/Defs/ThingDef/MoelotlEmetic.xml` L17 |
+| 引用位置 | `1.6/Defs/ThingDef/MoelotlEmetic.xml` graphicData |
 | 当前借用 | `AFE_Item/Axolotl_CrimsonBloodPill`（派系扩展·赤血丹） |
-| 建议路径 | `1.6/Textures/Moelotl_Item/MoelotlEmetic.png` |
-| 数量 | 1 张（256×256） |
-| 绘制要点 | 碗中盛放暗紫色药液，碗数量随堆叠增加 |
+| 建议路径 | `1.6/Textures/Moelotl_Item/MoelotlEmetic_0.png` / `_1` / `_2` |
+| 数量 | 3 张（256×256） |
+| 绘制要点 | 容器中盛放暗紫色药液，容器数量随堆叠增加（1 份 → 中间 → 满堆） |
 
-**技术说明**：`Graphic_Single`，单张贴图，无后缀要求。
+**技术说明**：def 已改 `Graphic_StackCount`，按堆叠数切换贴图。
+- **后缀从 `_0` 起**（0 基）：`_0`=1 份、`_1`=中间量、`_2`=满堆（stackLimit），引擎按堆叠数自动切换。
+- 命名规则：`Graphic_Collection` 取文件夹内所有非 mask 贴图按**字母序**作为档位，`_0 < _1 < _2` 顺序正确（与原版 Steel_0/1/2/3 同约定）。
 
 ---
 
@@ -112,8 +113,8 @@ mask 通道约定（CutoutComplex）：
 |---|---|---|
 | `MoelotlBloodDeputyStove.xml` | graphicData | `Moelotl_Buildings/MoelotlBloodDeputyStove`（已改 ✓） |
 | 红色火焰（代码引用） | `Patch_AlchemyStoveGlow.cs` | `Moelotl_Glow/MoelotlBloodStove_Glow_Red`（已改 ✓） |
-| `MoelotlEmetic.xml` | L17 | `Moelotl_Item/MoelotlEmetic` |
-| `MoelotlCorruptedMeatPaste.xml` | L36 | `Moelotl_Item/MoelotlCorruptedMeatPaste` |
+| `MoelotlEmetic.xml` | graphicData | `Moelotl_Item/MoelotlEmetic` + `Graphic_StackCount`（已改 ✓） |
+| `MoelotlCorruptedMeatPaste.xml` | L36 | `Moelotl_Item/MoelotlCorruptedMeatPaste`（StackCount） |
 | `MoelotlCorruptedFuel.xml` | L8 | `Moelotl_Fleck/MoelotlBloodMist` |
 
 > 注意：texPath 不含扩展名、不含 `Textures/` 前缀（引擎自动查找）。
@@ -125,4 +126,4 @@ mask 通道约定（CutoutComplex）：
 1. **红色火焰** + **血雾** —— 差异感受最直接、工作量最小
 2. **血煞炉主图 + mask** —— 核心建筑辨识度（注意 mask 命名 `_north_m`、G 通道染色）
 3. **腐蚀肉糜** —— 与原料形态区分
-4. **催吐药剂** —— 低频物品，最后处理
+4. **翻江酊** —— 低频物品，最后处理

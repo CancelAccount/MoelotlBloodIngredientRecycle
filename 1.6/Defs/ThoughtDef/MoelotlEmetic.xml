@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- ================= 吃了催吐药 ================= -->
-  <!-- 服用催吐药剂后获得的负面心情记忆 -->
+  <!-- 服用翻江酊后获得的负面心情记忆 -->
   <ThoughtDef>
     <defName>MoelotlEmeticThought</defName>
     <durationDays>0.5</durationDays>
