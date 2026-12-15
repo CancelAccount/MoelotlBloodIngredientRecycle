@@ -5,28 +5,26 @@
   <!-- 模组名和ID名不一致是因为物品DefName和label不一致 ，此处ID为物品DefName，模组名则为物品label-->
   <packageId>Cancelation.MoelotlBloodIngredientRecycle</packageId>
   <supportedVersions>
-    <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>
     腐蚀肉块回收方案：
-    1.制成翻江酊，可以使人物呕吐从而快速消除食物中毒，但是会降低心情。
+    1.制成翻江酊，可以使人物呕吐从而快速消除食物中毒，但是药性剧烈，会降低服用者心情。
     2.新增建筑血煞炉：以阴煞之物为燃料，对炼制夜叉珍珠和赤血丹有所助益，但若是正道丹药则会增加炸炉风险。
-    3.可以制成腐蚀肉糜，食用性质等同于扭曲肉，具有2阴气，喂食给僵尸会激发其嗜血本性（需订阅僵尸扩展）。
+    3.可以制成腐蚀肉糜，食用性质等同于异象DLC扭曲肉，具有2阴气，喂食给僵尸会激发其嗜血本性（需订阅僵尸扩展）。
 
-    注意：本模组中血煞炉的炸炉概率按萌螈模组实际生效的公式（90~135天，而非注释中的30~60天）设置。
-    若萌螈模组修复了该公式，使用血煞炉的炸炉风险将&lt;color=red&gt;大幅提升&lt;/color&gt;（全血炉时炸炉期望为15天/次，别想炼出好丹了）。
-    因此，本模组使用的公式数值不随萌螈模组改变计算公式而改变，但若是修复则可能导致使用血煞炉的炸炉间隔比返魂炉还长。
+    注：本模组中血煞炉的炸炉概率按萌螈模组实际生效的公式（90~135天，而非注释中的30~60天）设置。
+    因此，本模组使用的炸炉时间削减公式数值不随萌螈模组改变计算公式而改变，但若萌螈模组修改则可能导致使用血煞炉的炸炉间隔比返魂炉还长。
     如果在游玩过程中遇到问题，请在创意工坊中报告。
 
     MoeLotl Corrupted Flesh Chunk Recycle:
-    1. Can be used to make a pill that can make the character throw up, but it will reduce the character's mood.
-    2. A new building "Blood Fiend Furnace" which burns Corrupted Flesh that can speed up the refining of pills, but it risks going out of control for pills with opposite materials.
-    3. Can be made to feed zombies, like twisted flesh. When zombies feed on it, they will become more aggressive.
+    1. Can be crafted into Emetic drug, which makes a character vomit and quickly cures food poisoning, but the drug is potent and will reduce the user's mood.
+    2. Adds a new building, the Blood Fiend Furnace: burning items of yin and malevolent qi as fuel, it helps refine Yaksha Pearls and Crimson Blood pills, but increases the risk of furnace explosion for righteous pills.
+    3. Can be crafted into corrupted meat paste, with edible properties equivalent to twisted flesh from the Anomaly DLC, carrying 2 yin qi; feeding it to zombies will arouse their bloodthirsty nature (requires the zombie expansion).
 
-    P.S:The risk of the Corrupted Flesh Chunk Recycle is based on the wrong risk of the Moelotl mod.
-    If the MoeLotl mod fixes the bug, the risk of using the Corrupted Flesh Chunk Recycle will be &lt;color=red&gt;significantly increased&lt;/color&gt;.
-    Therefore, we use the formula which doesn't change with the Moelotl mod. When the Moelotl mod fixes the formula, the risk of using the Blood Fiend Furnace will be less than the original risk.
-    If you encounter a bug, please report it in the workshop.
+    Note: In this mod, the Blood Fiend Furnace's explosion probability is set according to the formula actually in effect in the MoeLotl mod (90~135 days, rather than the 30~60 days in the comments).
+    Therefore, the values of the explosion time reduction formula used by this mod do not change when the MoeLotl mod changes its calculation formula; however, if the MoeLotl mod does modify it, the explosion interval of the Blood Fiend Furnace may become longer than that of the Soul-Returning Furnace.
+    If you encounter any problems during gameplay, please report them on the Steam Workshop.
   </description>
   <modDependencies>
     <li>
