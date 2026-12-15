@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 血煞炉心情光环 ================= -->
+  <!-- 血煞炉运行（有燃料 + 已绑定主炉 + 主炉正在炼制）时，周围指定半径（ModExtension_BloodFuel.moodRadius）内的角色受影响：
+       stage0=邪修（有魔化脉络Axolotl_OminousLotlQi）+5心情；stage1=非邪修 -10心情。
+       由 ThoughtWorker_BloodStoveAura 每150tick判定，离开范围/血炉停烧后自动消失。 -->
+  <ThoughtDef>
+    <defName>MoelotlBloodStoveAura</defName>
+    <workerClass>MoelotlBloodIngredientRecycle.ThoughtWorker_BloodStoveAura</workerClass>
+    <validWhileDespawned>false</validWhileDespawned>
+    <stages>
+      <!-- 阶段0：邪修（+5）「血煞！」 -->
+      <li>
+        <label>blood fiend!</label>
+        <description>Ah, this aura... unmistakable!</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <!-- 阶段1：非邪修（-10）「血煞弥散」 -->
+      <li>
+        <label>blood fiend miasma</label>
+        <description>Oh gods, that aura makes it hard to breathe. How could we be using something like this?!</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

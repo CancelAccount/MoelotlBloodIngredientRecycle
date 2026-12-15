@@ -7,7 +7,7 @@
   <ThingDef ParentName="Axolotl_AlchemyBuilding">
     <defName>Moelotl_BloodDeputyStove</defName>
     <label>Blood Fiend Furnace</label>
-    <description>A deputy furnace tainted by blood sect arts. It burns more unstable yin materials to speed up pill refining, but it risks going out of control for pills with opposite materials.</description>
+    <description>A deputy furnace modified with blood sect secret arts. It burns more unstable sinister substances in exchange for faster refining. However, it is more likely to go out of control and explode when refining pills of conflicting nature. In addition, burning such evil things fills the surroundings with blood fiend qi, affecting the moods of nearby colonists.</description>
     <descriptionHyperlinks>
       <ThingDef>Axolotl_AlchemyStove_Neolithic</ThingDef>
       <ThingDef>Axolotl_BloodIngredient</ThingDef>
@@ -99,6 +99,8 @@
       <li Class="MoelotlBloodIngredientRecycle.ModExtension_BloodFuel">
         <!-- 腐蚀肉块每块燃料值 -->
         <chunkFuelPerPiece>0.5</chunkFuelPerPiece>
+        <!-- 心情光环作用半径（格）：运行时影响该半径内角色的心情 -->
+        <moodRadius>10</moodRadius>
         <fuelDefs>
           <!-- 阴沉木/虫血/五种僵尸尾巴的燃料值 -->
           <li MayRequire="fxz.moelotlzombie.update">
