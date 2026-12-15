@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- ================= 腐蚀肉糜配方 ================= -->
-  <!-- 1 个腐蚀肉块研磨成 10 份腐蚀肉糜 -->
+  <!-- 1 个腐蚀肉块研磨成 15 份腐蚀肉糜 -->
   <RecipeDef>
     <defName>MakeMoelotlCorruptedMeatPaste</defName>
     <label>Make corrupted meat paste</label>
@@ -36,13 +36,13 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <MoelotlCorruptedMeatPaste>10</MoelotlCorruptedMeatPaste>
+      <MoelotlCorruptedMeatPaste>15</MoelotlCorruptedMeatPaste>
     </products>
     <displayPriority>0</displayPriority>
   </RecipeDef>
 
   <!-- ================= 腐蚀肉糜批量配方 ================= -->
-  <!-- 4 个腐蚀肉块研磨成 40 份腐蚀肉糜 -->
+  <!-- 4 个腐蚀肉块研磨成 60 份腐蚀肉糜 -->
   <RecipeDef>
     <defName>MakeMoelotlCorruptedMeatPasteX4</defName>
     <label>Make corrupted meat paste x4</label>
@@ -77,7 +77,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <MoelotlCorruptedMeatPaste>40</MoelotlCorruptedMeatPaste>
+      <MoelotlCorruptedMeatPaste>60</MoelotlCorruptedMeatPaste>
     </products>
     <displayPriority>0</displayPriority>
   </RecipeDef>

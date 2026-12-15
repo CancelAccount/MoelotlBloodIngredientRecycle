@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 血煞炉心情光环（ThoughtDef：MoelotlBloodStoveAura） -->
+  <!-- 阶段0：邪修共鸣（+5） -->
+  <MoelotlBloodStoveAura.stages.0.label>血煞！</MoelotlBloodStoveAura.stages.0.label>
+  <MoelotlBloodStoveAura.stages.0.description>啊，这个气息……毋庸置疑！</MoelotlBloodStoveAura.stages.0.description>
+  <!-- 阶段1：非邪修压抑（-10） -->
+  <MoelotlBloodStoveAura.stages.1.label>血煞弥散</MoelotlBloodStoveAura.stages.1.label>
+  <MoelotlBloodStoveAura.stages.1.description>哦天哪，那种气息让我喘不过气，我们怎么能用这种东西？！</MoelotlBloodStoveAura.stages.1.description>
+</LanguageData>

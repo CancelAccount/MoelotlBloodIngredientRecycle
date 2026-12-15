@@ -14,7 +14,7 @@ namespace MoelotlBloodIngredientRecycle
     }
 
     /// <summary>
-    /// 血煞炉燃料定价表（挂血煞炉def，XML可增删改）。
+    /// 血煞炉配置（挂血煞炉def，XML可增删改）：燃料定价表 + 心情光环半径。
     /// </summary>
     public class ModExtension_BloodFuel : DefModExtension
     {
@@ -23,5 +23,8 @@ namespace MoelotlBloodIngredientRecycle
 
         /// <summary>通用燃料定价表（僵尸扩展材料）</summary>
         public List<FuelPriceEntry> fuelDefs = new List<FuelPriceEntry>();
+
+        /// <summary>心情光环作用半径（格）。血煞炉运行时影响该半径内角色的心情。</summary>
+        public float moodRadius = 10f;
     }
 }

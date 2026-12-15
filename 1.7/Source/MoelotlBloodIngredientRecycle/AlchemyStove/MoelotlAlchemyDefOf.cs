@@ -21,6 +21,9 @@ namespace MoelotlBloodIngredientRecycle
         /// <summary>血煞炉装填血雾特效</summary>
         public static FleckDef Moelotl_CorruptedFuelMist;
 
+        /// <summary>魔化脉络hediff（FactionExpand，判定邪修身份）</summary>
+        public static HediffDef Axolotl_OminousLotlQi;
+
         static MoelotlAlchemyDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(MoelotlAlchemyDefOf));

@@ -74,7 +74,7 @@ namespace MoelotlBloodIngredientRecycle
             yield return Toils_Haul.CheckForGetOpportunityDuplicate(reserveFuel, TargetIndex.B, TargetIndex.None, true, null);
 
             // Goto裸用（原版Refuel/副炉同款）：FailOnCannotTouch不可挂在Goto上，
-            // 寻路期间pawn未到达A会导致每tick判定失败，引发同tick内job反复重启（10 jobs in one tick）
+            // 寻路期间pawn未到达A会导致每tick判定失败，引发同tick内job反复重启，输出1tick内被多个job的红字
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, false);
 
             yield return Toils_General.Wait(FillDurationTicks, TargetIndex.None)
@@ -111,7 +111,6 @@ namespace MoelotlBloodIngredientRecycle
                     }
                 }
 
-                // 只销毁真正携带的堆叠，不碰地面剩余堆叠
                 pawn.carryTracker.DestroyCarriedThing();
             };
             finalize.defaultCompleteMode = ToilCompleteMode.Instant;
