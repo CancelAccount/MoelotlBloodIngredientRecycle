@@ -32,8 +32,8 @@
       <MarketValue>0.5</MarketValue>
     </statBases>
     <graphicData>
-      <!-- 贴图暂借用萌螈腐蚀肉块（依赖模组内），后续可替换为本模组独立贴图 -->
-      <texPath>AFE_Item/Axolotl_BloodIngredient</texPath>
+      <!-- 自绘独立贴图：Graphic_StackCount 按堆叠档位切换 _0(1份) / _1(中间量) / _2(满堆) -->
+      <texPath>Moelotl_Item/MoelotlCorruptedMeatPaste</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <thingCategories>
