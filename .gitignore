@@ -16,6 +16,9 @@
 .idea/
 *.sln.iml
 
+# IDE 工作区配置（含本机绝对路径，不入库）
+*.code-workspace
+
 # OS
 Thumbs.db
 Desktop.ini

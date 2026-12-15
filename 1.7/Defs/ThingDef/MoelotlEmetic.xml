@@ -13,9 +13,14 @@
     </descriptionHyperlinks>
     <possessionCount>5</possessionCount>
     <graphicData>
-      <!-- 按堆叠数切换贴图：MoelotlEmetic_0（1份）/ _1（中间）/ _2（满堆） -->
-      <texPath>Moelotl_Item/MoelotlEmetic</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <!-- 兜底：自绘贴图 1.7/Textures/Moelotl_Item/MoelotlEmetic/ 尚未就绪，
+           临时借用派系扩展赤血丹贴图（单图，不随堆叠换图）。
+           自绘素材就绪后改回：
+             <texPath>Moelotl_Item/MoelotlEmetic</texPath>
+             <graphicClass>Graphic_StackCount</graphicClass>
+           （_0 = 1 份 / _1 = 中间量 / _2 = 满堆） -->
+      <texPath>AFE_Item/Axolotl_CrimsonBloodPill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <socialPropernessMatters>false</socialPropernessMatters>
     <rotatable>false</rotatable>
