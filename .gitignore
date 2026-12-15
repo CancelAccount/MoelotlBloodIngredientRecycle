@@ -8,9 +8,9 @@
 [Bb]in/
 [Oo]bj/
 
-# Mod compiled assembly (generated from 1.6/Source)
-1.6/Assemblies/*.dll
-1.6/Assemblies/*.pdb
+# Mod compiled assembly (generated from 1.7/Source)
+1.7/Assemblies/*.dll
+1.7/Assemblies/*.pdb
 
 # JetBrains Rider / IDEA
 .idea/
