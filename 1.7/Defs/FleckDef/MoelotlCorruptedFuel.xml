@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- ================= 血煞燃料血雾特效 ================= -->
-  <!-- 过渡期复用萌螈腐蚀肉块贴图，后续替换为独立贴图 -->
+  <!-- 2026-12-16：血雾改为 1.7 GLSL 自定义 shader 实时生成（MoelotlBloodMist）。
+       贴图 1.7/Textures/Moelotl_Fleck/MoelotlBloodMist.png 只是 256x256 径向软遮罩
+       （RGB 恒 #7E0C18，alpha 遮罩），真正的湍流雾团/色彩/翻涌/上飘都在
+       MoelotlBloodMist.frag.glsl 中按 _GameSeconds 实时计算。
+       transparent alpha 混合与原来的 TransparentPostLight 一致；
+       vColor.a 的 Fleck 淡出仍由 shader 末尾乘入，0.5 秒自然消失。 -->
   <FleckDef ParentName="FleckBase">
     <defName>Moelotl_CorruptedFuelMist</defName>
     <graphicData>
-      <texPath>AFE_Item/Axolotl_BloodIngredient</texPath>
-      <shaderType>TransparentPostLight</shaderType>
+      <texPath>Moelotl_Fleck/MoelotlBloodMist</texPath>
+      <shaderType>MoelotlBloodMist</shaderType>
       <renderInstanced>true</renderInstanced>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>

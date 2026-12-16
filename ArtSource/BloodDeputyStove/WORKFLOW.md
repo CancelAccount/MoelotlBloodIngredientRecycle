@@ -2,7 +2,7 @@
 
 > 资产：萌螈族 · 血煞炉 `MoelotlBloodDeputyStove`
 > 工作区：`E:\steam\steamapps\common\RimWorld\Mods\MoelotlBloodIngredientRecycle`
-> 最近自动产出：**v3.18（2026-12-15）**；当前交付状态见 §6（含用户手工微调提醒）。
+> 最近自动产出：**v3.20（2026-12-16）**；当前交付状态见 §6（含版本迭代与手工微调历史）。
 
 ---
 
@@ -28,8 +28,8 @@
 | `ArtSource\BloodDeputyStove\build_blood_stove.py` | 全部程序化建模、材质、灯光、四机位、渲染和材质 pass 源码；也是插件工程 customScript 的 `runpy` 目标 |
 | `ArtSource\BloodDeputyStove\finalize_textures.py` | 1024 渲染 → 加粗外轮廓 → 裁切缩放为 512 主图 + 黑白 mask + 染色预览 |
 | `ArtSource\BloodDeputyStove\compose_review_sheet.py` | 2400×1250 三视图审查板；色板、版本脚注、遮罩说明 |
-| `ArtSource\BloodDeputyStove\BloodDeputyStove.blend` | 最近一次出的可编辑场景（303 对象）；脚本目录内的源工程 |
-| `ArtSource\BloodDeputyStove.blend` | 同一 `.blend` 的**顶层交付副本**（254,126 bytes、SHA-256 `AE095BB3E09B54018E132EB898304277E45AC736BBBD91D62532E0BE8B6E001E`），便于直接打开 |
+| `ArtSource\BloodDeputyStove\BloodDeputyStove.blend` | 最近一次出的可编辑场景（v3.20，304 对象）；脚本目录内的源工程 |
+| `ArtSource\BloodDeputyStove.blend` | 同一 `.blend` 的**顶层交付副本**（v3.20，263,070 bytes、SHA-256 `36EACA15BE559B9B41CE1CBD456788ED4E94596AD7CD7BC53D8360C77CE835CC`），便于直接打开；每次重存工程后需重新复制 |
 | `ArtSource\BloodDeputyStove\renders\game_1024.png` | 主图源（38° 游戏机位，带 Freestyle 墨线） |
 | `renders\game_outlined_1024.png` | 加粗外轮廓后、裁切前的主图 |
 | `renders\view_front_1024.png` / `view_side_1024.png` / `view_top_1024.png` | 正/侧/俯视 1024 正交渲染 |
@@ -67,6 +67,8 @@ Remove-Item 'ArtSource\BloodDeputyStove\render_request.txt' -ErrorAction Silentl
 
 没有 request 文件时：`run_headless` / `inspect_scene` / `preview_still` 只构建内存场景与 QC，**不会覆盖工作区贴图**。
 
+**容易漏的一步（v3.20 踩坑）**：`run_headless` / `inspect_scene` 更新的是场景数据与 `project.json → sceneSummary`，**不会生成新的“预览”成品**；插件 UI 的预览图来自已有的 still artifact。若最后没有调用 `blender_render(action="preview_still", id=..., qualityTier="studio", wait=true)`，就会出现“对象/面数已是新版本，但预览还是上一版”的假象（2026-12-16 v3.19/v3.20 后就漏了，10:52 补跑 `preview_still` 生成 `21a26529-…` 后才刷新；旧图是 v3.18 的 `d1dcc770-…`）。**每次改完务必补跑 `preview_still` 并确认 `project.json → artifacts[0].created` 是当前时间。**
+
 ### 3.2 直接 Blender CLI（等价）
 
 ```powershell
@@ -84,7 +86,7 @@ $py = 'C:\Users\Administrator\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies
 ### 3.3 最后体检
 
 - `blender_project(action="inspect_scene", id=..., wait=true)`
-- 2026-12-15 v3.18 基准：**303 对象 / 76 网格 / 7,725 面 / 灯光 1 / 相机 4 / 材质 13 / QC-3D 100/100 Grade A**。
+- 2026-12-16 v3.20 基准：**304 对象 / 77 网格 / 8,191 面 / 灯光 1 / 相机 4 / 材质 13 / QC-3D 100/100 Grade A**。
 
 ---
 
@@ -129,17 +131,18 @@ f *= colPower.g * _ColorTwo + (1.0 - colPower.g);
 - Freestyle 在极细弯管上会断线 → 每条曲线加一条 `CAVITY` 墨色底衬（`RimTaotieInk_*` / `RimCloudThunderInk_*`，`zline − 0.008`），半径比主线条 **+0.0065**。
 - 主线条可染（`M_Carved_Tintable`）；墨色底衬固定色（mask 里成黑线）。**底衬只低 0.004 / 大 0.0035 时不够**：俯视被主线条与表面吃掉，只露出不到 1px 的灰边 → 必须用当前参数。v3.18 把整个纹样的 `zline` 抬到 `Z_RIM1 + 0.030`；主线条顶面仍比底衬高约 0.0015，保证可染主体不被盖住。
 - 改完必须放大 `view_top_1024.png` 顶部纹样+左右侧面检查：四侧描边应连续（约 1.8px@1024），左右 taotie 不应有灰色重影、也不应越到内壁。
-- 这些墨色底衬也是 **mask 顶部纹路清晰完整** 的来源（底衬固定色→ mask 黑线）。新增 108 条曲线对象（84 taotie + 24 cloud），对象 195→303，网格 76 / 面 7,725 / 灯 1 / 材质 13 不变。
+- 这些墨色底衬也是 **mask 顶部纹路清晰完整** 的来源（底衬固定色→ mask 黑线）。新增 108 条曲线对象（84 taotie + 24 cloud），对象 195→303，网格 76 / 灯 1 / 材质 13 不变（v3.18 时面数 7,725；v3.19 嘴部改造后为 7,687）。
 
 ### 4.6 关键几何决定（不可回退）
 - **眼睛**：正面石雕兽面**无眼**（用户删的，绝不恢复）；只有炉沿饕餮纹的“纹样眼”可以保留。
 - **已删除**：`YaziEye*`、血煞铭牌、四角/四边尖刺、左右血手、`BRONZE`、石面 `BloodCrack`（0 对象）。
 - **炉沿纹样**：饕餮纹+云雷纹，用可染刻石 `M_Carved_Tintable`；不要换回固定红 `RUNE`。
 - **水面**：与 `PitCollar` 内壁同形的八边形水盘（`PIT_INNER_HW=1.035`、`PIT_INNER_CUT=0.292`，外扩 3mm 防缝）；顶面 `POOL_WATER_TOP=Z_RIM1−0.062=1.758`（比旧 1.806 低 0.048）；低对比渐变 + 极淡径向光晕，**无椭圆、无线性光带、无气泡/流纹/动画**；`M_Pool_Water` 是节点材质，不靠贴图。
-- **牙齿**：上下尖牙为 `add_flat_plate` **单面三角贴片**（法线 −Y、无厚度/无顶面，俯视不见三棱柱顶面）。
+- **牙齿（v3.19）**：`YaziNostril_1` / `YaziNostril_-1` **两个鼻孔已删除**（嘴部不再有黑色鼻孔）。上下牙列共 16 枚（每侧上 4、下 4，左右镜像），改由 `mouth_pts` 轮廓**程序化生成**：`contour_teeth()` 让牙根两端落在上/下嘴缘，牙尖 = 牙根中点 + 边界内法线 ×（局部嘴高 × 长度系数）；嘴角牙齿自然缩小。均为 `add_flat_plate` **单面三角贴片**（法线 −Y、无厚度/无顶面，俯视不见三棱柱顶面）。要调牙，改 `contour_teeth` 的 x 区间 / 长度系数（当前上 `[.022-.105], [.117-.208], [.220-.312], [.322-.371]`，下 `[.012-.095], [.107-.188], [.199-.282], [.293-.352]`），不要恢复散乱手写三角或 `YaziNostril`。
+- **嘴唇遮挡（v3.20）**：新增 `YaziLip` 环（`BLOOD_DARK`，`add_ring_plate` 前向带孔挤出 + bevel 0.004，内缘用 `inset_polygon(mouth_pts, 0.014)`），放在 `y=Y2−0.006`、厚 `0.032`——**在最前的上下牙（Y2+0.006 / +0.012）之前**。牙根被环的内缘切掉并由嘴唇盖住，牙只从唇内孔露出；不要再把牙的 front y 提前到嘴唇之前。改唇厚/露牙量调 `inset_polygon(...,0.014)`（越大露牙越少）与 `Y2−0.006`（更负=更前）。相关函数：`add_ring_plate()`、`inset_polygon()`、`YaziLip`。
 - **兽足爪**：每趾只 1 个 `FootClaw_*` 单组件**三棱锥**（`add_pyramid_claw(sides=3)`，4 面：3 侧面+底面；顶部尖点、底边水平、硬棱分面）；材质 `STONE`（R=G 白，随 stuff 变色）；6 枚共 24 面，**无 `FootClawTip_*`**。三棱锥的 ring 起点 90° 是刻意保留的顶点朝上/底边水平姿态。
 - **打光**：单盏正上方 Sun，无投影；不要加回斜向 key/fill/rim。
-- **模型统计基准**：303 对象 / 76 网格 / 7,725 面 / 灯 1 / 相机 4 / 材质 13。
+- **模型统计基准**：304 对象 / 77 网格 / 8,191 面 / 灯 1 / 相机 4 / 材质 13（v3.19 时为 303 / 76 / 7,687；v3.20 增加 `YaziLip` 环）。
 
 ---
 
@@ -150,7 +153,7 @@ f *= colPower.g * _ColorTwo + (1.0 - colPower.g);
 3. 材质 pass 的两通道：`channel_resized(0)`（旧 gloss，**不再写入最终 mask**）、`channel_resized(1)`（tint）。
 4. **v3.16+**：`tint_ch = g_ch`（不乘主图亮度门控，不阈值化到二值，保留抗锯齿灰度）；`mask_arr` 的 `R=G=B=tint_ch`，`A=sprite alpha`。
 5. 同时在 `renders/` 写：`mask_gray_visual.png`（以及同图的 `mask_G_visual` / `mask_R_visual`）、`preview_stuff_tints.png`、`preview_512_dark.png`、`game_outlined_1024.png`。
-6. 日志核对（v3.18）：`sprite alpha bbox (15,6,497,506)`；opaque 像素里 mask 白 39.3% / 黑 52.4%；mask alpha == 主图 alpha；mask `R=G=B`。
+6. 日志核对（v3.20）：`sprite alpha bbox (15,6,497,506)`；opaque 像素里 mask 白 39.3% / 黑 52.4%；mask alpha == 主图 alpha；mask `R=G=B`。
 7. 随后跑 `compose_review_sheet.py` 重出审查板（2400×1250）并覆盖 `.screenshots\BloodFiendFurnace_three_views.png`。
 
 > 注意：`mask_R_visual.png` / `mask_G_visual.png` 在 v3.15 起都是灰度图（不是 R/G 单独通道）；别拿旧含义看。
@@ -158,19 +161,18 @@ f *= colPower.g * _ColorTwo + (1.0 - colPower.g);
 
 ---
 
-## 6. 当前交付状态（2026-12-15）
+## 6. 当前交付状态（2026-12-16）
 
-- 自动产出基准：**v3.18**，QC-3D 100/100 Grade A，303 对象 / 76 网格 / 7,725 面 / 灯 1 / 相机 4 / 材质 13。
-- 最终 `_north.png`：512×512 RGBA，alpha bbox `(15,6,497,506)`；自动版 v3.18 为 205,115 bytes，之后有用户手工微调（见下）。
-- 最终 `_northm.png`：512×512 RGBA，黑白灰度（R=G=B），alpha == 主图轮廓，白 39.3% / 黑 52.4%。
-- 所有 4 个 1024 视图、mask、预览、审查板均为 v3.18 渲染。
+- 自动产出基准：**v3.20**，QC-3D 100/100 Grade A，304 对象 / 77 网格 / 8,191 面 / 灯 1 / 相机 4 / 材质 13。
+- 最终 `_north.png`：512×512 RGBA，alpha bbox `(15,6,497,506)`，205,117 bytes，SHA-256 `cea6ce077d4d49badecfd46004044eec7e6f39753706ff217d962311e9bd41cc`（v3.20 自动全量生成）。
+- 最终 `_northm.png`：512×512 RGBA，黑白灰度（R=G=B），alpha == 主图轮廓，白 39.3% / 黑 52.4%，63,109 bytes，SHA-256 `c2db6373740f000f96fa75217d1c71fb6cb0c7c8c9502b789f1826932d4b3c7d`（牙/鼻孔/唇都在固定色区域，故 mask 仍与 v3.18 完全相同）。
+- v3.19 画面：删除 `YaziNostril_1/-1`；牙齿由 `mouth_pts` 轮廓程序化生成 16 枚（每侧上 4 下 4）；面数 7,725→7,687。v3.20：新增前层 `YaziLip` 环（内缘内缩 0.014、`y=Y2−0.006`、厚 0.032），牙根被嘴唇遮住；对象 303→304、网格 76→77、面 7,687→8,191。
+- 所有 4 个 1024 视图、mask、预览、审查板均已按 v3.20 重出。
 
-### 用户手工微调提醒（重要）
-2026-12-15 **17:36:52**，用户在自动产出之后**手工修了主图** `1.7\Textures\Moelotl_Buildings\MoelotlBloodDeputyStove_north.png`（当前 210,633 bytes，SHA-256 `A05C1E9EC4D4C056ECD393F06EBF55245FE06594EC1EE7DDE8CACB4A6B69975B`），之后未再跑自动流程。当前状态：
-- 主图 = 用户手工微调版；与 `renders/game_1024.png` 自动派生的结果不再逐像素一致。
-- mask 仍是 v3.18 自动版（63,109 bytes，SHA-256 `C2DB6373740F000F96FA75217D1C71FB6CB0C7C8C9502B789F1826932D4B3C7D`）；但 alpha 与当前主图仍一致，R=G=B。
-- **重跑 `finalize_textures.py` 会覆盖用户的这次微调**。若以后要重生成：先备份当前 `_north.png`，或把手工修改回灌进 `build_blood_stove.py`/渲染设置后再生成。
-- 本轮收尾只清理临时文件并写本工作流，没有重跑任何渲染或 finalize。
+### 历史：用户手工微调与覆盖记录
+2026-12-15 17:36:52，用户曾在 v3.18 自动产出后手工微调主图（主要是在图片编辑器里补顶部云纹和爪子的缺边）。其后于 2026-12-16 正式要求改嘴部（删 `YaziNostril`、牙列贴合嘴部轮廓），v3.19 已按源文件全量重渲并用新输出覆盖主图——那次手工像素微调不在当前交付版里（旧版仅在系统临时目录做过备份，不属于工程交付）。
+- 以后若再出现“用户手工微调后要求继续迭代”，先备份 `_north.png` 或把手工修改回灌进源再重渲染，避免无意覆盖。
+- 若只是写文档，不必（也不应该）重跑渲染/finalize。
 
 ---
 
@@ -180,6 +182,7 @@ f *= colPower.g * _ColorTwo + (1.0 - colPower.g);
 - [ ] 已跑 `finalize_textures.py` 并看日志：512、alpha bbox、mask 白/黑比例
 - [ ] 已跑 `compose_review_sheet.py`；审查板脚注版本与当前一致且不溢出
 - [ ] 插件 `inspect_scene`：QC 100/A，对象/面数/灯/材质数符合当前基准
+- [ ] **补跑 `blender_render preview_still`** 生成新的预览 artifact，确认插件 UI / `project.json → artifacts[0].created` 已刷新（`run_headless` 不会自动做）
 - [ ] 验证 mask：RGBA 512、`R=G=B`、alpha == 主图 alpha
 - [ ] 同步更新 `README.md` 顶部版本与数字、`Spec\01-血煞炉.md` 末尾 changelog 行、`Spec\02-美术资产清单.md` 的对应行、`Spec\00-总览.md` 的版本串、`compose_review_sheet.py` 的 footer 版本
 - [ ] 删除 `render_request.txt`、`__pycache__`、`BloodDeputyStove.blend1`、任何 `_tmp* / _check* / _probe*` 临时图/脚本；清空 `.screenshots\.tmp`、`_face_zoom.png` 等检查残留
@@ -192,6 +195,7 @@ f *= colPower.g * _ColorTwo + (1.0 - colPower.g);
 | 症状 | 原因 / 对策 |
 |---|---|
 | 改了源码但主图没变 | 只跑了 `build_blood_stove.py`；还要跑 `finalize_textures.py` |
+| 插件预览图不更新，但 `inspect_scene`/sceneSummary 数字是新的 | `run_headless`/`inspect_scene` 只更新场景数据与摘要，不产生预览成品；还需 `blender_render preview_still`（见 §3.1） |
 | 插件每次 preview 都很慢/把视角全重渲染 | `render_request.txt` 没删 |
 | mask 顶部纹样碎裂、兽面边缘毛糙 | `ink_gate` 亮度门控所致（v3.16 已删）；不要再加回 |
 | mask 里兽面是一块黑 | 它是固定色（CARVED/BONE 等），黑=不随 stuff 染色，正常；不是丢了细节 |
@@ -219,6 +223,7 @@ f *= colPower.g * _ColorTwo + (1.0 - colPower.g);
 | v3.13–v3.14 | 兽足爪变单组件三棱锥；材质 BONE→STONE，随材料变色 |
 | v3.15–v3.16 | mask 改黑白灰度（R/G/B 同值）；移除亮度门控，精度恢复；兽面黑块为固定色语义 |
 | v3.17–v3.18 | 墨色底衬补描边；抬高/加宽底衬、修正左右 taotie 朝向，四侧描边完整 |
-| 交付后 | 用户手工微调主图（见 §6），不再自动覆盖 |
+| v3.19 | 删 `YaziNostril`；上下牙列由 `mouth_pts` 嘴轮廓程序化生成 16 枚；面数 7,725→7,687；覆盖 v3.18 后用户的手工像素微调（见 §6） |
+| v3.20 | 新增最前层 `YaziLip` 环形嘴唇（内缩 0.014、`y=Y2−0.006`、厚 0.032）：牙根被唇遮住，只从内孔露出；304 对象 / 77 网格 / 8,191 面 |
 
-> 更新本文件时：只需在 §9 加一行、§6 更新状态；**不要为了写文档去重跑 finalize**（会覆盖用户手工版）。
+> 更新本文件时：只需在 §9 加一行、§6 更新状态；**不要为了写文档去重跑 finalize**（会覆盖当前交付版）。

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1.7 GLSL shader pipeline: the .frag.glsl lives in 1.7/Shaders/ and is
+       discovered by ShaderDefRegistry. It replaces the static baked halo:
+       the texture is a plain straight-alpha silhouette, and this shader
+       computes its soft outer glow from neighboring alpha values each frame. -->
+  <ShaderDef>
+    <defName>MoelotlBloodFlameGlow</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Mote.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>MoelotlBloodFlameGlow.frag.glsl</fragmentShaderFileName>
+      <!-- Same render state family as the built-in MoteGlow this replaces. -->
+      <blendMode>Additive</blendMode>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <renderQueue>3151</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

@@ -204,7 +204,7 @@ def main() -> int:
         "资产  1.7/Textures/Moelotl_Buildings/  ·  主图 MoelotlBloodDeputyStove_north.png  ·  遮罩 MoelotlBloodDeputyStove_northm.png",
         "遮罩  纯黑白（R=G=B）：白 = 随 stuff 染色  ·  黑 = 固定色  ·  A = 与主图同轮廓（CutoutComplex：R 染色，G=colorTwo 白；无光泽通道）  —— 实际命名 _northm（无下划线）",
         "构成  睚眦石雕圆徽（刻石眉角/须 · 骨牙 · 血玉；中央兽面无眼） · 薄壁八方炉口 · 四边饕餮纹（v3.8 拓片式加密 · 带纹样眼）+ 两侧云雷纹（材料色） · 四角血珠 · 八边形静止血池 · 血泪侧印",
-        "修订  无眼兽面；静态血池（降低 0.048）· 暗淡光晕；尖牙单面贴片；饕餮纹重绘加密；BloodCrack 已删；纹样可染刻石；单灯顶光无影；单组件可染三棱锥爪（随材料色）；顶部纹样描边补全",
+        "修订  无眼兽面；静态血池 · 暗淡光晕；尖牙单面贴片；饕餮纹加密；BloodCrack 已删；纹样可染刻石；单灯顶光无影；单组件可染三棱锥爪；顶部描边补全；无鼻孔、16 牙随嘴形；唇盖牙根",
         "渲染  三渲二 3D 母版：三阶硬色带 + 墨线；外轮廓 16px@1024 后处理；Blender 5.3.1 EEVEE · 2026-12-15 修订 v3",
     ]
     for i, line in enumerate(spec):
@@ -213,7 +213,7 @@ def main() -> int:
     # --- footer ------------------------------------------------------------------
     d.line([(56, 1192), (2344, 1192)], fill=(93, 48, 60), width=1)
     text(d, (56, 1204), "MOELOTL BLOOD INGREDIENT RECYCLE  /  ArtSource · BloodDeputyStove", F_FOOT, MUTED)
-    text(d, (2344, 1204), "血煞炉  ·  Blood Fiend Furnace  ·  review sheet v3.18（薄壁 · 八边形静止血池 · 暗淡光晕 · 单面尖牙 · 单组件可染三棱锥爪 · 两侧云雷纹 · 可染刻石 · 垂直顶光 · 纹样描边补全）", F_FOOT, MUTED, "ra")
+    text(d, (2344, 1204), "血煞炉  ·  Blood Fiend Furnace  ·  review sheet v3.20（薄壁 · 八边形静止血池 · 暗淡光晕 · 16牙随嘴形 · 无鼻孔 · 唇盖牙根 · 单组件可染三棱锥爪 · 两侧云雷纹 · 可染刻石 · 垂直顶光 · 纹样描边补全）", F_FOOT, MUTED, "ra")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     canvas.convert("RGB").save(OUT, "PNG", optimize=True)

@@ -5,7 +5,7 @@
   <ThingDef ParentName="DrugPillBase">
     <defName>MoelotlEmeticDrug</defName>
     <label>Emetic drug</label>
-    <description>A dark-red drug ground from corrupted flesh chunks. When taken, it triggers violent stomach contractions and repeated vomiting, expelling rotted food and toxins, thereby quickly curing food poisoning.\n\nNote: The process is extremely unpleasant, and this drug only clears existing food poisoning - it cannot prevent new infections.</description>
+    <description>A dark-red drug ground from corrupted flesh chunks. When taken, it triggers violent stomach contractions and repeated vomiting, expelling rotted food and toxins, thereby quickly curing food poisoning.</description>
     <descriptionHyperlinks>
       <HediffDef>MoelotlEmeticHigh</HediffDef>
       <ThingDef>Axolotl_GrindingTable</ThingDef>
@@ -13,14 +13,12 @@
     </descriptionHyperlinks>
     <possessionCount>5</possessionCount>
     <graphicData>
-      <!-- 兜底：自绘贴图 1.7/Textures/Moelotl_Item/MoelotlEmetic/ 尚未就绪，
-           临时借用派系扩展赤血丹贴图（单图，不随堆叠换图）。
-           自绘素材就绪后改回：
-             <texPath>Moelotl_Item/MoelotlEmetic</texPath>
-             <graphicClass>Graphic_StackCount</graphicClass>
-           （_0 = 1 份 / _1 = 中间量 / _2 = 满堆） -->
-      <texPath>AFE_Item/Axolotl_CrimsonBloodPill</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <!-- 2026-12-16 起使用本模组独立三档贴图（Graphic_StackCount）：
+           _0 = 1 份（小药碗）、_1 = 中间量（药碗 + 青白瓷药瓶）、
+           _2 = 满堆（药碗 + 墨紫葫芦，替换瓷瓶）。
+           贴图目录：1.7/Textures/Moelotl_Item/MoelotlEmetic/ -->
+      <texPath>Moelotl_Item/MoelotlEmetic</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <socialPropernessMatters>false</socialPropernessMatters>
     <rotatable>false</rotatable>

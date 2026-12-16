@@ -2,12 +2,8 @@
 <LanguageData>
   <!-- 吃了腐蚀肉糜：stage0 普通角色 -->
   <AteCorruptedMeatPaste.stages.0.label>吃了腐蚀肉糜</AteCorruptedMeatPaste.stages.0.label>
-  <AteCorruptedMeatPaste.stages.0.description>呕，好恶心，这种东西对我的消化系统简直就是一种亵渎。</AteCorruptedMeatPaste.stages.0.description>
-  <AteCookedCorruptedMeatPaste.stages.0.label>吃了烹饪过的腐蚀肉糜</AteCookedCorruptedMeatPaste.stages.0.label>
-  <AteCookedCorruptedMeatPaste.stages.0.description>这…到底是用什么东西做的？</AteCookedCorruptedMeatPaste.stages.0.description>
+  <AteCorruptedMeatPaste.stages.0.description>呕，好恶心，这种东西到底是用什么做的？</AteCorruptedMeatPaste.stages.0.description>
   <!-- 吃了腐蚀肉糜：stage1 邪修 -->
-  <AteCorruptedMeatPaste.stages.1.label>生啖血肉</AteCorruptedMeatPaste.stages.1.label>
-  <AteCorruptedMeatPaste.stages.1.description>嘻，新鲜的血肉，还带着我们的印记…</AteCorruptedMeatPaste.stages.1.description>
-  <AteCookedCorruptedMeatPaste.stages.1.label>血肉之餐</AteCookedCorruptedMeatPaste.stages.1.label>
-  <AteCookedCorruptedMeatPaste.stages.1.description>啊啊，要的就是这个味道~</AteCookedCorruptedMeatPaste.stages.1.description>
+  <AteCorruptedMeatPaste.stages.1.label>血肉之餐</AteCorruptedMeatPaste.stages.1.label>
+  <AteCorruptedMeatPaste.stages.1.description>什么样的佳肴也比不过我们亲手炮制的美味…</AteCorruptedMeatPaste.stages.1.description>
 </LanguageData>

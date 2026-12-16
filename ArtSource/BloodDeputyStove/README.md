@@ -1,7 +1,9 @@
 # 血煞炉美术源 · Blood Fiend Furnace Art Source
 
-状态：✅ **v3.18 修订（2026-12-15）**
+状态：✅ **v3.20 修订（2026-12-16）**
 
+- **v3.20**：**修正嘴唇对牙的遮挡关系** — 新增镜头最前的 `YaziLip` 环形嘴唇（`BLOOD_DARK`，`add_ring_plate` 前面带孔挤出，内缘沿 `mouth_pts` 向内 0.014，`y=Y2−0.006` 厚 0.032），把上下牙根的根部压在嘴唇后面：牙只从嘴唇内孔露出，不再盖在嘴唇轮廓上。面数 7,687→8,191，对象 303→304（+`YaziLip` 网格），网格 76→77，灯 1、材质 13，QC-3D 100/100 Grade A。
+- **v3.19**：**嘴部调整** — 删除 `YaziNostril_1` / `YaziNostril_-1` 两个鼻孔；上下牙列改由 `mouth_pts` 嘴部轮廓**程序化生成**：每侧上排 4 枚、下排 4 枚（左右镜像共 16 枚），牙根沿轮廓上/下边界落位，牙尖沿边界的内法线方向、长度按局部嘴高缩放（嘴角的牙变小，无重牙）。替换原 14 枚手写三角（含下方中央重复的 2 个对象）。对象 303→303（−2 鼻孔、+2 牙；网格 76 不变）、面数 7,725→7,687、灯 1、材质 13，QC-3D 100/100 Grade A。
 - **v3.18**：**描边可见度修复** — v3.17 的墨色底衬只大 `0.0035` 且仅低 `0.004`，俯视时其大半被主线条/表面吞掉，部分边只剩抗锯齿虚边；现将整组炉沿纹样抬到 `zline=Z_RIM1+0.030`，底衬改为 `radius+0.0065`、低 `0.008`，主线条上表面仍比底衬高约 0.0015（不遮挡可染主体），四侧描边现在完整约 1.8px。同时纠正左/右两侧饕餮纹的朝向（原先 v+ 朝内、 horns 压到 PitCollar 顶部产生残影；现统一朝外）。主图+mask、染色预览重输出；对象 303、面 7,725、灯 1、材质 13、QC-3D 100/100 Grade A 不变。
 - **v3.17**：**顶部纹样描边补全** — Freestyle 对极细弯管轮廓有断线；为四边饕餮纹 84 条、云雷纹 24 条（共 108 条）曲线各加一条 `CAVITY` 墨色底衬 `RimTaotieInk_*` / `RimCloudThunderInk_*`（半径 +0.0035、`zline−0.004`，略低于染色主线条），使每条线有连续清晰的黑边。主线条仍为 `M_Carved_Tintable`、可随 stuff 染色；墨色底衬是固定色，因此在 mask 中顶部饕餮纹/云雷纹也恢复完整清晰。对象 195→303（网格 76 不变），面数 7,725、灯 1、材质 13 不变；可染覆盖 44.9%→40.0%、固定 52.2%；QC-3D 100/100 Grade A。主图+mask、染色预览、审查板已重出。
 - **v3.16**：**遮罩精度修复** — `finalize_textures.py` 不再把 1024 材质 pass 的染色区域乘以主图亮度门控 `ink_gate`（该门控把炉沿饕餮纹/云雷纹的 tint 切成碎片，并让固定色兽面的轮廓锯齿化）。黑白 `_northm.png` 现在直接取 1024 材质 pass 的 G（tint）通道→512 抗锯齿缩放：炉沿回纹/云雷纹整片完整白色、边界平滑；白色可染区 41.4%→44.9%，固定 51.4%。正面兽面/口内/牙齿是**固定色材质**，因此在 mask 中本来就是一块完整黑色区域（只表示“不随 stuff 染色”，不是艺术细节的复制）。对象 195 / 面 7,725 / 灯 1 / 材质 13 不变，QC-3D 100/100 Grade A。
@@ -55,7 +57,7 @@ array2[0] = ContentFinder<Texture2D>.Get(text + "_north" + text2, reportFailure:
 ```
 ArtSource/BloodDeputyStove/
 ├─ build_blood_stove.py          # Blender 5.3.1 程序化建模 + 材质/灯光/4 机位 + mask pass；也是插件工程的 customScript
-├─ BloodDeputyStove.blend        # 可编辑工程（含 303 对象、76 网格，7,725 面；灯光 1；材质 13）
+├─ BloodDeputyStove.blend        # 可编辑工程（含 304 对象、77 网格，8,191 面；灯光 1；材质 13）
 ├─ finalize_textures.py          # 1024 渲染 → 512 主图/mask（粗外轮廓、像素对齐、染色预览）
 ├─ compose_review_sheet.py       # 三视图 + 色板展示板
 ├─ renders/
@@ -71,14 +73,14 @@ ArtSource/BloodDeputyStove/
 │  └─ BloodFiendFurnace_three_views.png   # 2400×1250 展示板 v3（同 .screenshots/）
 ```
 
-**顶层交付副本**：`ArtSource\BloodDeputyStove.blend`（与 `ArtSource\BloodDeputyStove\BloodDeputyStove.blend` 同一字节的拷贝，可直接在 `ArtSource` 目录打开；SHA-256 `AE095BB3E09B54018E132EB898304277E45AC736BBBD91D62532E0BE8B6E001E`）。
+**顶层交付副本**：`ArtSource\BloodDeputyStove.blend`（与 `ArtSource\BloodDeputyStove\BloodDeputyStove.blend` 同一字节的拷贝，可直接在 `ArtSource` 目录打开；SHA-256 `6018745E4BABC2BEAE22BA5ACD728A0D5AF026C0CFFEBB027A8EE044C8D08D9F`，253,650 bytes）。
 
 ## 3. 美术设计（v3）
 
 - 造型继承返魂炉：**薄壁**八角方炉口 + 桶腹 + 底座兽足，`drawSize 3.5`、建筑尺寸 3×3。
 - **兽足爪（v3.13）**：前足每只 3 枚、左右共 **6 枚单组件三棱锥爪**（`FootClaw_*`，整体可染石料 `STONE`（`M_Stone_Tintable`，随 stuff 变色）；`add_pyramid_claw(..., sides=3)`：3 个三角侧面 + 1 个三角底面，每枚 4 面；顶部尖点 + 底边水平，硬棱分面）。不再组合 `FootClawTip_*`（已移除）。
 - 炉口为窄环（环宽 0.36）大开口；四边各一枚**饕餮纹**（v3.8 按参考图重绘：额头菱形冠、鼻脊、方折双线卷角、重眉、方目圆瞳、耳卷、腮部回卷、獠牙、下爪回卷、鼻侧涡旋），**使用可染色刻石 `M_Carved_Tintable`（`tint=1.0`，随 stuff 颜色，不是固定红色）**；每边饕餮纹的左右两侧各排 3 组方形回旋**云雷纹**（同为 `M_Carved_Tintable`）。四角血珠、前沿一排小铁钉；无尖刺、无血手、无铭牌。
-- 中央**睚眦石雕圆徽**：哑光刻石圆环、眉角、须与副角（无金属色）；额心血玉、暗红鼻、骨牙獠牙（上下尖牙为 `add_flat_plate` 单面贴片，无厚度/无顶面）；口内为血红内光。**眼睛已删除（用户要求，不恢复）**，眉下留空。正面石面为空（v3.6 的云雷纹柱已撤回），云雷纹只在炉沿饕餮纹两侧。
+- 中央**睚眦石雕圆徽**：哑光刻石圆环、眉角、须与副角（无金属色）；额心血玉、暗红鼻、骨牙獠牙（v3.19：**无鼻孔**；上下牙列共 16 枚，排列由 `mouth_pts` 嘴部轮廓生成，牙尖沿内法线并随局部嘴高缩放；均为 `add_flat_plate` 单面贴片，无厚度/无顶面；v3.20 起新增 `YaziLip` 环形嘴唇在 `Y2−0.006` 最前层，牙根被嘴唇遮住、只从唇内孔露出）；口内为血红内光。**眼睛已删除（用户要求，不恢复）**，眉下留空。正面石面为空（v3.6 的云雷纹柱已撤回），云雷纹只在炉沿饕餮纹两侧。
 - 炉心**血色静态水面**：与炉口内壁同形的八边形水盘，顶面高度 `Z_RIM1−0.062=1.758`（较此前 1.806 降低 0.048），坑壁下延至 1.69 保持贴合；低对比平滑渐变 + 极淡的径向柔和光晕（无光带、无椭圆）；没有气泡、浮渣、流纹或任何动态。水面颜色通过 `M_Pool_Water` 节点材质实现（非贴图），墨线不会在光晕内部画圈。
 - 两侧血泪印沿用；石面 **BloodCrack 已全部删除**。三阶硬色带来自 EEVEE `ShaderToRGB → ColorRamp(CONSTANT)`（三渲二），墨线来自 Freestyle；外轮廓在 `finalize_textures.py` 中加粗。
 - **打光（v3.9）**：只有一盏正上方垂直 Sun `LGT_Top`（`(0,0,-1)`、energy 2.0、`use_shadow=False`）+ 中性无方向世界环境光；无 key/fill/rim、无投影；EEVEE 的 `use_gtao` / `use_shadows` / `use_raytracing` 已在可用时关闭。
@@ -95,7 +97,7 @@ ArtSource/BloodDeputyStove/
 & $py ArtSource\BloodDeputyStove\compose_review_sheet.py
 ```
 
-**dsh-blender-studio 插件工程**：`血煞炉 · Blood Fiend Furnace`，工程 ID `4acf5e58-bfde-45bb-b4fa-ce6b9c587281`（blank-stage / EEVEE / square / custom）。customScript 用 `runpy.run_path` 加载本目录的 `build_blood_stove.py`，因此修改源文件后直接调用 `blender_script(run_headless)` 即可重建场景并做 QC。默认不会自动渲染（供 `preview_still` / `contact_sheet` 审片）；需要重建贴图时把 `game front side top mask masktop` 写入 `ArtSource\BloodDeputyStove\render_request.txt`，再 `run_headless`，完成后再删除该请求文件。v3.18 末次插件体检：**QC-3D 100/100 Grade A · 303 对象 · 7,725 面 · 灯光 1 · 材质 13**。
+**dsh-blender-studio 插件工程**：`血煞炉 · Blood Fiend Furnace`，工程 ID `4acf5e58-bfde-45bb-b4fa-ce6b9c587281`（blank-stage / EEVEE / square / custom）。customScript 用 `runpy.run_path` 加载本目录的 `build_blood_stove.py`，因此修改源文件后直接调用 `blender_script(run_headless)` 即可重建场景并做 QC。默认不会自动渲染（供 `preview_still` / `contact_sheet` 审片）；需要重建贴图时把 `game front side top mask masktop` 写入 `ArtSource\BloodDeputyStove\render_request.txt`，再 `run_headless`，完成后再删除该请求文件。v3.20 末次插件体检：**QC-3D 100/100 Grade A · 304 对象 · 8,191 面 · 灯光 1 · 材质 13**。
 
 三视图稿：`renders/BloodFiendFurnace_three_views.png`；染色预览：`renders/preview_stuff_tints.png`。
 

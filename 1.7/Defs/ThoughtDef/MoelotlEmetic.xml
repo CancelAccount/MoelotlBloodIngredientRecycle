@@ -9,7 +9,7 @@
     <stages>
       <li>
         <label>Took emetic drug</label>
-        <description>That stuff made me vomit my guts out. I feel a bit better now, but I never want to go through that again.</description>
+        <description>That stuff made me vomit my guts out. I feel a bit better now, but I never want to do that again.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
@@ -25,7 +25,7 @@
     <stages>
       <li>
         <label>Gagging</label>
-        <description>The urge to vomit keeps rising in my throat. I feel awful.</description>
+        <description>I feel so awful...</description>
         <baseMoodEffect>-6</baseMoodEffect>
       </li>
     </stages>

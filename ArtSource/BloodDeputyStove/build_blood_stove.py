@@ -371,6 +371,27 @@ def add_plate(name, pts_xz, y_front, thickness, mat, bevel=0.0, back=False):
     return add_mesh(name, bm, mat, smooth=False)
 
 
+def add_ring_plate(name, outer_xz, inner_xz, y_front, thickness, mat, bevel=0.0):
+    """Extruded front-facing annulus (vertical frame around a hole, facing -Y)."""
+    n = len(outer_xz)
+    bm = bmesh.new()
+    of = [bm.verts.new((x, y_front, z)) for x, z in outer_xz]
+    ob = [bm.verts.new((x, y_front + thickness, z)) for x, z in outer_xz]
+    inf = [bm.verts.new((x, y_front, z)) for x, z in inner_xz]
+    inb = [bm.verts.new((x, y_front + thickness, z)) for x, z in inner_xz]
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((of[i], of[j], inf[j], inf[i]))      # front lip ring
+        bm.faces.new((ob[j], ob[i], inb[i], inb[j]))      # back
+        bm.faces.new((of[j], of[i], ob[i], ob[j]))        # outer wall
+        bm.faces.new((inf[i], inf[j], inb[j], inb[i]))    # inner wall
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    if bevel > 0:
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=2, affect="EDGES",
+                        clamp_overlap=True, profile=0.65)
+    return add_mesh(name, bm, mat, smooth=False)
+
+
 def add_flat_plate(name, pts_xz, y_front, mat):
     """A single flat polygon facing -Y (the camera). No prism, no top face.
 
@@ -701,10 +722,6 @@ def build_face_relief():
     add_plate("YaziNose", P(nose_pts), Y1 - 0.008, 0.055, BLOOD_DARK, bevel=0.012)
     add_plate("YaziNoseBridge", P([(0, 0.180), (0.028, 0.105), (0, 0.020), (-0.028, 0.105)]),
               Y1 - 0.022, 0.018, BLOOD, bevel=0.006)
-    for s in (1, -1):
-        add_plate(f"YaziNostril_{s}", P(polar_plate(0.058, 0.006, 0.028, 0.018, 18) if False else
-                                        [(0.058 + x, 0.006 + z) for x, z in polar_plate(0, 0, 0.028, 0.018, 18)], s),
-                  Y1 - 0.030, 0.014, CAVITY)
 
     # --- snarling maw: dark cavity, blood-red tongue, interlocking fangs ----
     mouth_pts = [(0.400, 0.048), (0.300, 0.090), (0.160, 0.064), (0.0, 0.050),
@@ -720,17 +737,68 @@ def build_face_relief():
                                (0, -0.166), (-0.06, -0.156)]),
               Y2 + 0.018, 0.012, POOL_SHINE, bevel=0.004)
 
-    teeth_upper = [
-        [(0.020, 0.049), (0.100, 0.053), (0.060, -0.024)],
-        [(0.110, 0.057), (0.200, 0.065), (0.155, -0.052)],
-        [(0.222, 0.066), (0.332, 0.070), (0.272, -0.108)],
-    ]
-    teeth_lower = [
-        [(-0.052, -0.219), (0.052, -0.219), (0.0, -0.115)],
-        [(0.070, -0.217), (0.150, -0.203), (0.108, -0.092)],
-        [(0.168, -0.193), (0.268, -0.160), (0.205, -0.050)],
-        [(0.300, -0.132), (0.365, -0.090), (0.300, -0.030)],
-    ]
+    # v3.19: the teeth are generated from the actual mouth contour (mouth_pts)
+    # instead of a hand-typed, uneven list.  Every root edge lies on the upper
+    # or lower boundary; the tip follows the inward normal of that boundary,
+    # with the tooth length scaled by the local mouth height (shorter toward the
+    # corners).  YaziNostril has been removed entirely.
+    def mouth_top_bottom(x):
+        zs = []
+        n = len(mouth_pts)
+        for i in range(n):
+            x1, z1 = mouth_pts[i]
+            x2, z2 = mouth_pts[(i + 1) % n]
+            if abs(x2 - x1) > 1e-9 and min(x1, x2) - 1e-9 <= x <= max(x1, x2) + 1e-9:
+                zs.append(z1 + (z2 - z1) * (x - x1) / (x2 - x1))
+        return min(zs), max(zs)
+
+    def contour_teeth(spans, fractions, upper):
+        tris = []
+        for (xa, xb), frac in zip(spans, fractions):
+            za = mouth_top_bottom(xa)[1 if upper else 0]
+            zb = mouth_top_bottom(xb)[1 if upper else 0]
+            mx = 0.5 * (xa + xb)
+            zm = 0.5 * (za + zb)
+            mouth_h = mouth_top_bottom(mx)[1] - mouth_top_bottom(mx)[0]
+            dx, dz = xb - xa, zb - za
+            seg_len = math.hypot(dx, dz)
+            # inward normal: down for the upper lip, up for the lower lip
+            nx, nz = ((dz / seg_len, -dx / seg_len) if upper
+                      else (-dz / seg_len, dx / seg_len))
+            tx = mx + nx * frac * mouth_h
+            tz = zm + nz * frac * mouth_h
+            tris.append([(xa, za), (xb, zb), (tx, tz)])
+        return tris
+
+    def inset_polygon(pts, dist):
+        """Miter-offset a CCW XZ polygon inward by a constant distance."""
+        n = len(pts)
+        area = sum(pts[i][0] * pts[(i + 1) % n][1] -
+                   pts[(i + 1) % n][0] * pts[i][1] for i in range(n))
+        sign = 1.0 if area > 0 else -1.0
+        out = []
+        for i in range(n):
+            a, b, c = pts[(i - 1) % n], pts[i], pts[(i + 1) % n]
+            e1 = (b[0] - a[0], b[1] - a[1])
+            e2 = (c[0] - b[0], c[1] - b[1])
+            l1, l2 = math.hypot(*e1), math.hypot(*e2)
+            n1 = (-e1[1] / l1 * sign, e1[0] / l1 * sign)
+            n2 = (-e2[1] / l2 * sign, e2[0] / l2 * sign)
+            bx, bz = n1[0] + n2[0], n1[1] + n2[1]
+            bl = math.hypot(bx, bz)
+            bx, bz = bx / bl, bz / bl
+            k = dist / (bx * n1[0] + bz * n1[1])
+            out.append((b[0] + bx * k, b[1] + bz * k))
+        return out
+
+    # uniform 4+4 right-half teeth on each row (left side is mirrored below);
+    # gaps stay visible between roots, and the corner teeth shrink with the mouth.
+    teeth_upper = contour_teeth(
+        [(0.022, 0.105), (0.117, 0.208), (0.220, 0.312), (0.322, 0.371)],
+        [0.32, 0.42, 0.44, 0.30], True)
+    teeth_lower = contour_teeth(
+        [(0.012, 0.095), (0.107, 0.188), (0.199, 0.282), (0.293, 0.352)],
+        [0.34, 0.40, 0.44, 0.30], False)
     for i, tri in enumerate(teeth_upper):
         for s in (1, -1):
             # flat front-facing cutout (no prism => no upward-facing top face)
@@ -738,6 +806,13 @@ def build_face_relief():
     for i, tri in enumerate(teeth_lower):
         for s in (1, -1):
             add_flat_plate(f"YaziFangL{i}_{s}", P(tri, s), Y2 + 0.012, BONE)
+
+    # v3.20: the fangs sit BEHIND the lips.  A solid lip ring is frontmost
+    # (y = Y2-0.006, ahead of both fang rows), with inner edge inset 0.014 so
+    # every root is tucked under the lip instead of cutting across its edge.
+    lip_inner = inset_polygon(mouth_pts, 0.014)
+    add_ring_plate("YaziLip", P(mouth_pts), P(lip_inner), Y2 - 0.006, 0.032,
+                   BLOOD_DARK, bevel=0.004)
 
 
 def build_rim_sigils():

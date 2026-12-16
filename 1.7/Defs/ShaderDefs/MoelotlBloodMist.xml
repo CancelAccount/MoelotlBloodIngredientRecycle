@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Procedural blood-mist Fleck shader (1.7 GLSL pipeline).
+       GLSL source: 1.7/Shaders/MoelotlBloodMist.frag.glsl.
+       Same render-state family as built-in TransparentPostLight:
+       alpha blended, transparent, no depth write, renderQueue 3150. -->
+  <ShaderDef>
+    <defName>MoelotlBloodMist</defName>
+    <shaderProgram>
+      <vertexShaderFileName>Mote.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>MoelotlBloodMist.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <renderQueue>3150</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>
