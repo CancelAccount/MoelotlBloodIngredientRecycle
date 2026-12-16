@@ -7,7 +7,7 @@
 | 文件 | 说明 |
 |---|---|
 | `1.7/Textures/Moelotl_Glow/MoelotlBloodStove_Glow_Red.png` | **接入贴图**：512×512 RGBA straight-alpha。RGB 全画布恒为深血红 `#C5020C`，alpha=PSD 的焰形遮罩；**无任何外发光** |
-| `1.7/Shaders/MoelotlBloodFlameGlow.frag.glsl` | 1.7 GLSL 450 动态辉光片元 shader（5 圈 × 8 方向邻域 alpha 扩散 + 呼吸/闪烁） |
+| `1.7/Shaders/MoelotlBloodFlameGlow.frag.glsl` | 1.7 GLSL 450 动态辉光片元 shader（7 圈 × 8 方向邻域 alpha 扩散 + 呼吸/闪烁） |
 | `1.7/Defs/ShaderDefs/MoelotlBloodFlameGlow.xml` | `ShaderDef`：`Mote.vert.glsl` + 自定义片元，`blendMode=Additive`、`depthWrite=false`、`renderQueue=3151` |
 | `1.7/Defs/ShaderTypeDefs/MoelotlBloodFlameGlow.xml` | `ShaderTypeDef`：`shaderPath=Map/MoelotlBloodFlameGlow`（末段 = ShaderDef defName） |
 | `1.7/Source/.../AlchemyStove/Patch_AlchemyStoveGlow.cs` | 用 `ShaderTypeDef` 构造 `Graphic_Single`；每帧写 `_GameSeconds`；缺失时回退 `MoteGlow` / 原版火焰 |
@@ -28,12 +28,12 @@
 | uniform / 常量 | 值 | 含义 |
 |---|---|---|
 | `_GlowColor` | `(1, 0, 0, 1)` 纯红 | 光晕颜色（对齐用户此前 PSD OuterGlow 的纯红） |
-| `_GlowStrength` | `1.0` | 光晕总强度 |
+| `_GlowStrength` | `1.35` | 光晕总强度（2026-12-16 由 1.0 提高，配合外圈加宽，光晕更厚） |
 | `_GlowRadius` | `1.0` | 半径缩放 |
 | `_GlowFlicker` | `0.15` | 闪烁幅度（±15% 以内） |
 | `_GameSeconds` | `Time.time`，C# 每帧写入 | 动态时间源 |
-| 采样环半径（512 texel） | `2, 5, 10, 18, 28` | 5 圈 × 8 方向（相邻环半格错相），共 40 次邻域 alpha 采样 |
-| 环权重 | `0.051, 0.163, 0.272, 0.183, 0.110` | 按旧 PSD `OuterGlow`（30% 红色柔光、模糊 20px）的亮度与扩散范围拟合 |
+| 采样环半径（512 texel） | `3, 7, 12, 20, 32, 46, 62` | 7 圈 × 8 方向（相邻环半格错相），共 56 次邻域 alpha 采样 |
+| 环权重 | `0.045, 0.100, 0.150, 0.170, 0.170, 0.160, 0.140` | 2026-12-16 由 5 圈（最外 28 texel）改为 7 圈，压低内圈、加长外圈以加厚外发光，对齐萌螈本体炉火光晕的扩散宽度 |
 
 - 时间项：`breathe = 1 + 0.045·sin(1.45t)`（半径轻微伸缩）；`pulse = 1 + 0.15·(0.60·sin(2.35t) + 0.40·sin(5.90t+1.7))`（强度不规则明暗）。只作用于焰形外的 halo（乘 `1-alpha`），焰身保持干净深血红。
 - 输出 `outColor = vec4(clamp(emission,0,1), 1.0)`；切到 `Additive` 混合（`SrcAlpha/One`）时 alpha=1 等价于把 RGB 加到场景。**这是和普通透明贴图不同的点**：勿把 alpha 当透明度输出两层相乘。

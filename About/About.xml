@@ -4,6 +4,8 @@
   <author>Cancelation</author>
   <!-- 模组名和ID名不一致是因为物品DefName和label不一致 ，此处ID为物品DefName，模组名则为物品label-->
   <packageId>Cancelation.MoelotlBloodIngredientRecycle</packageId>
+  <!-- 版本号唯一人工编辑点：zip 名、git tag、Release 标题都由 Tools/Build-Release.ps1 从这里派生 -->
+  <modVersion>0.1.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>

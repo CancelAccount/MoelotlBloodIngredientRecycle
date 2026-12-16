@@ -73,7 +73,7 @@ namespace MoelotlBloodIngredientRecycle
             }
             catch (Exception e)
             {
-                ModLog.Warning("调用僵尸扩展 ChangeMalevolent（增加煞气） 失败: " + e);
+                ModLog.Warn(ModLogModule.Zombie, "调用僵尸扩展 ChangeMalevolent（增加煞气） 失败: " + e);
             }
         }
 
@@ -121,7 +121,7 @@ namespace MoelotlBloodIngredientRecycle
             }
             catch (Exception e)
             {
-                ModLog.Warning("调用僵尸扩展 StartBegForFood 失败: " + e);
+                ModLog.Warn(ModLogModule.Zombie, "调用僵尸扩展 StartBegForFood 失败: " + e);
             }
         }
     }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ================= 食物中毒时自动服用翻江酊 ================= -->
+  <!-- 工作类型挂「修养」(PatientBedRest)：不抢占普通工作；行为开关见 Mod 设置 -->
+  <WorkGiverDef>
+    <defName>Moelotl_AutoTakeEmetic</defName>
+    <label>take emetic drug when food poisoned</label>
+    <giverClass>MoelotlBloodIngredientRecycle.WorkGiver_TakeEmeticWhenFoodPoisoned</giverClass>
+    <workType>PatientBedRest</workType>
+    <priorityInType>100</priorityInType>
+    <verb>take emetic drug</verb>
+    <gerund>taking emetic drug</gerund>
+  </WorkGiverDef>
+</Defs>

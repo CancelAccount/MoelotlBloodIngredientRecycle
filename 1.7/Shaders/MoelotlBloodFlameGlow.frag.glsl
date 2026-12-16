@@ -8,16 +8,19 @@
 //
 // 片元逻辑：
 //   1. 取主贴图，body = tex.rgb * tex.a（按 alpha 预乘的深血红焰身）。
-//   2. 以当前像素为中心做 5 圈 × 8 方向的邻域 alpha 采样（半径 2/5/10/18/28
+//   2. 以当前像素为中心做 7 圈 × 8 方向的邻域 alpha 采样（半径为 3/7/12/20/32/46/62
 //      texel，512 贴图坐标；交替半格相位，避免环状采样走样），得到一层向外
-//      平滑衰减的 halo —— 画面不保存这层光，全部实时计算。
+//      平滑衰减的 halo —— 画面不保存这层光，全部实时计算。最外圈 62 texel
+//      已贴近画布留白边界（焰形包围盒 80,71–437,414），halo 扩散宽度与萌螈本体
+//      炉火贴图（256px 画布上外发光几乎铺满）量级对齐。
 //   3. halo 只贡献在剪影之外（乘 1 - tex.a）；叠上时间驱动的微弱呼吸/闪烁：
 //      _GameSeconds 由 C# 每帧写入，半径 ±4.5%，强度 ±15%（可调）。
 //   4. 输出按 alpha 预乘的最终颜色 + alpha=1.0。ShaderDef 的 blendMode=Additive
 //      使用 SrcAlpha/One，alpha=1 时即把 outColor.rgb 完整加到场景上。
 //
-// 采样边界：offset 先 clamp 到 [0,1]；贴图四边均为 0 alpha 且焰形离边 >= 55px，
-// 不会裁切光晕。循环内使用 textureLod(..., 0.0)：ShaderDef 注册动态循环时
+// 采样边界：offset 先 clamp 到 [0,1]；贴图四边均为 0 alpha，最外圈 62 texel
+// 在窄方向上会采到边界像素（alpha=0），与萌螈本体炉火光晕同样贴到画布边缘为止。
+// 循环内使用 textureLod(..., 0.0)：ShaderDef 注册动态循环时
 // 禁止隐式梯度（与 KiiroGumOutline.frag.glsl 相同的 1.7 编译约束）。
 // 顶点来自引擎的 Mote.vert.glsl（vUv 已翻转好的 uv0；ST 仍需手动变换）。
 // ============================================================================
@@ -70,14 +73,17 @@ void main()
 
     vec2 texel = 1.0 / vec2(textureSize(_MainTex, 0));
 
-    // 5 圈邻域 alpha 的加权平均；权重和为 0.779（与原 PSD OuterGlow 的
-    // 30% 红色柔光强度、扩散范围对齐；属于经验校准的扩散核）。
+    // 7 圈邻域 alpha 的加权平均；权重和为 0.935。2026-12-16 由 5 圈（最外 28 texel）
+    // 扩到 7 圈（最外 62 texel）并压低内圈权重：外发光比原先更厚、衰减更长，
+    // 观感对齐萌螈本体炉火贴图的柔光范围。
     float halo = 0.0;
-    halo += 0.051 * ringAverage(uv, texel, 2.0 * radius, 0.0);
-    halo += 0.163 * ringAverage(uv, texel, 5.0 * radius, 0.5);
-    halo += 0.272 * ringAverage(uv, texel, 10.0 * radius, 0.0);
-    halo += 0.183 * ringAverage(uv, texel, 18.0 * radius, 0.5);
-    halo += 0.110 * ringAverage(uv, texel, 28.0 * radius, 0.0);
+    halo += 0.045 * ringAverage(uv, texel, 3.0 * radius, 0.0);
+    halo += 0.100 * ringAverage(uv, texel, 7.0 * radius, 0.5);
+    halo += 0.150 * ringAverage(uv, texel, 12.0 * radius, 0.0);
+    halo += 0.170 * ringAverage(uv, texel, 20.0 * radius, 0.5);
+    halo += 0.170 * ringAverage(uv, texel, 32.0 * radius, 0.0);
+    halo += 0.160 * ringAverage(uv, texel, 46.0 * radius, 0.5);
+    halo += 0.140 * ringAverage(uv, texel, 62.0 * radius, 0.0);
 
     // 光晕只在焰形外可见（内部保持干净的深血红），并随时间做幅度脉动。
     float haloMask = halo * (1.0 - coverage) * pulse;

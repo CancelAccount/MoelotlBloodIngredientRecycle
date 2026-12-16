@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- 吃了催吐药 -->
-  <MoelotlEmeticThought.stages.0.label>吃了催吐药</MoelotlEmeticThought.stages.0.label>
+  <!-- 服用翻江酊 -->
+  <MoelotlEmeticThought.stages.0.label>服用翻江酊</MoelotlEmeticThought.stages.0.label>
   <MoelotlEmeticThought.stages.0.description>那玩意儿让我吐得昏天黑地。虽然吐完确实舒服了些，但我这辈子都不想再来一次。</MoelotlEmeticThought.stages.0.description>
   <!-- 呕—— -->
-  <MoelotlEmeticNauseousThought.stages.0.label>呕————</MoelotlEmeticNauseousThought.stages.0.label>
+  <MoelotlEmeticNauseousThought.stages.0.label>呕——</MoelotlEmeticNauseousThought.stages.0.label>
   <MoelotlEmeticNauseousThought.stages.0.description>好难受……</MoelotlEmeticNauseousThought.stages.0.description>
 </LanguageData>

@@ -12,6 +12,12 @@
 1.7/Assemblies/*.dll
 1.7/Assemblies/*.pdb
 
+# Debug 编译产物（输出隔离用，永不入库、永不进包）
+1.7/AssembliesDebug/
+
+# 打包输出（Tools/Build-Release.ps1 生成的 stage 与 zip）
+dist/
+
 # JetBrains Rider / IDEA
 .idea/
 *.sln.iml

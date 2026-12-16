@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mod 设置界面 -->
+  <Moelotl_SettingsCategory>腐蚀肉块回收方案</Moelotl_SettingsCategory>
+  <Moelotl_AutoTakeEmeticLabel>食物中毒时自动服用翻江酊</Moelotl_AutoTakeEmeticLabel>
+  <Moelotl_AutoTakeEmeticDesc>殖民者患食物中毒时，会尝试寻找并服用翻江酊。关闭后只能手动右键服用。</Moelotl_AutoTakeEmeticDesc>
+</LanguageData>

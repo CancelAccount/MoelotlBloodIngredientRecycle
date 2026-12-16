@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 食物中毒时自动服用翻江酊 -->
+  <Moelotl_AutoTakeEmetic.label>食物中毒时服用翻江酊</Moelotl_AutoTakeEmetic.label>
+  <Moelotl_AutoTakeEmetic.verb>服用翻江酊</Moelotl_AutoTakeEmetic.verb>
+  <Moelotl_AutoTakeEmetic.gerund>正在服用翻江酊</Moelotl_AutoTakeEmetic.gerund>
+</LanguageData>

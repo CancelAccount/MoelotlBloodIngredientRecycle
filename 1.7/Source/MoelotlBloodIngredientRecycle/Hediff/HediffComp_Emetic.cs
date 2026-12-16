@@ -7,7 +7,8 @@ namespace MoelotlBloodIngredientRecycle
     /// <summary>
     /// 催吐Comp：挂载于催吐Hediff上。
     /// 职责：1.Hediff消失时给予"吃了催吐药"负面心情记忆；
-    ///       2.药物起效后周期性触发催吐呕吐Job（由JobDriver_VomitEmetic清除食物中毒）。
+    ///       2.药物起效后周期性触发催吐呕吐Job（由JobDriver_VomitEmetic清除食物中毒），
+    ///         食物中毒一旦被清除即不再触发后续呕吐（吐一次即达药效）。
     /// </summary>
     public class HediffComp_Emetic : HediffComp
     {
@@ -66,6 +67,12 @@ namespace MoelotlBloodIngredientRecycle
             // 校验小人状态：须存活、已生成、清醒且为血肉生物（参照原版呕吐触发条件）
             if (Pawn == null || Pawn.Dead || !Pawn.Spawned || Pawn.jobs == null
                 || !Pawn.Awake() || !Pawn.RaceProps.IsFlesh)
+            {
+                return;
+            }
+            // 食物中毒已被上一次呕吐清除：药效目的已达成，不再触发后续呕吐
+            // （Hediff 仍按时长消退，保留剩余的药后不适与事后记忆）
+            if (Pawn.health == null || !Pawn.health.hediffSet.HasHediff(HediffDefOf.FoodPoisoning))
             {
                 return;
             }

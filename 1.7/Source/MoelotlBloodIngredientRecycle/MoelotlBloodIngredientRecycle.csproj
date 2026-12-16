@@ -21,8 +21,8 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <Deterministic>true</Deterministic>
-    <!-- 编译输出直接到模组Assemblies文件夹 -->
-    <OutputPath>..\..\Assemblies\</OutputPath>
+    <!-- 关闭 git 提交号嵌入：dll 字节只由源码决定，同工具链跨 commit 可复现 -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DebugType>none</DebugType>
@@ -31,10 +31,14 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <Optimize>true</Optimize>
     <DefineConstants>TRACE</DefineConstants>
+    <!-- Release 输出到入库的 Assemblies：游戏加载的就是这一份 -->
+    <OutputPath>..\..\Assemblies\</OutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <Optimize>false</Optimize>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <!-- Debug 输出隔离到 AssembliesDebug（.gitignore 忽略），永不覆盖发行 dll -->
+    <OutputPath>..\..\AssembliesDebug\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp">

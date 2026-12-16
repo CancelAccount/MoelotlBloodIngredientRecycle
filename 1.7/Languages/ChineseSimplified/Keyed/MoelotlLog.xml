@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 日志前缀：Player.log 中按此前缀检索本模组日志（由 ModLog 读取，语言未就绪时回退硬编码常量） -->
+  <Moelotl.LogPrefix>[Moelotl Recycle]</Moelotl.LogPrefix>
+</LanguageData>

@@ -16,9 +16,9 @@
     <maxSeverity>1.0</maxSeverity>
     <scenarioCanAdd>true</scenarioCanAdd>
     <comps>
-      <!-- 严重度自然消退 -->
+      <!-- 严重度自然消退：1.0 严重度 ÷ 24/天 = 1 小时（吐一次即清除食物中毒，无需长时间挂负面状态） -->
       <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-8</severityPerDay>
+        <severityPerDay>-24</severityPerDay>
         <showHoursToRecover>true</showHoursToRecover>
       </li>
       <!-- 催吐逻辑comp：周期性触发催吐呕吐Job，参数在此配置 -->

@@ -33,11 +33,11 @@ SCREENSHOT_PREVIEW = MOD_ROOT / ".screenshots" / "MoelotlBloodStove_Glow_Red_pre
 SCENE_BG = (29, 23, 21)
 
 # Must mirror 1.7/Shaders/MoelotlBloodFlameGlow.frag.glsl.
-RADII = (2.0, 5.0, 10.0, 18.0, 28.0)        # texels at 512
-WEIGHTS = (0.051, 0.163, 0.272, 0.183, 0.110)
-PHASES = (0.0, 0.5, 0.0, 0.5, 0.0)
+RADII = (3.0, 7.0, 12.0, 20.0, 32.0, 46.0, 62.0)   # texels at 512
+WEIGHTS = (0.045, 0.100, 0.150, 0.170, 0.170, 0.160, 0.140)
+PHASES = (0.0, 0.5, 0.0, 0.5, 0.0, 0.5, 0.0)
 GLOW_COLOR = (1.0, 0.0, 0.0)
-GLOW_STRENGTH = 1.0
+GLOW_STRENGTH = 1.35
 GLOW_RADIUS = 1.0
 GLOW_FLICKER = 0.15
 

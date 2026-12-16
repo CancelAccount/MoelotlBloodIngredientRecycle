@@ -2,6 +2,9 @@
 <!-- ================= 丹药阵营标记 ================= -->
 <!-- 邪道丹药（赤血丹/夜叉珍珠）豁免血炉带来的riskyPercent风险项；
      摆放错误仍按原版炸炉判定。未挂载标记的丹药默认视为正道。 -->
+<!-- 注意：PatchOperation 不支持 MayRequire（1.7 的 PatchOperation 类没有该字段），
+     跨 mod 的条件必须用 PatchOperationFindMod 包裹（按 About.xml 的 name 精确匹配，不是 packageId），
+     否则依赖 mod 未启用时 xpath 匹配不到，会报「Patch operation ... failed」。 -->
 <Patch>
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/ThingDef[defName="Axolotl_LotlqiPellet"]/comps</xpath>
@@ -21,21 +24,33 @@
     </value>
   </Operation>
 
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/ThingDef[defName="Axolotl_CrimsonBloodPill"]/comps</xpath>
-    <value>
-      <li Class="MoelotlBloodIngredientRecycle.CompProperties_PillAlignment" MayRequire="HenTaiLoliTeam.Axolotl.FactionExpand">
-        <isEvilPill>true</isEvilPill>
-      </li>
-    </value>
+  <!-- 赤血丹：仅存在于萌螈派系扩展（MoeLotl Faction Expand） -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>MoeLotl Faction Expand</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Axolotl_CrimsonBloodPill"]/comps</xpath>
+      <value>
+        <li Class="MoelotlBloodIngredientRecycle.CompProperties_PillAlignment">
+          <isEvilPill>true</isEvilPill>
+        </li>
+      </value>
+    </match>
   </Operation>
 
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/ThingDef[defName="Axolotl_YakshaPearl"]/comps</xpath>
-    <value>
-      <li Class="MoelotlBloodIngredientRecycle.CompProperties_PillAlignment" MayRequire="fxz.moelotlzombie.update">
-        <isEvilPill>true</isEvilPill>
-      </li>
-    </value>
+  <!-- 夜叉珍珠：仅存在于僵尸扩展（MoeLotl: Rigor Mortis） -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>MoeLotl: Rigor Mortis</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Axolotl_YakshaPearl"]/comps</xpath>
+      <value>
+        <li Class="MoelotlBloodIngredientRecycle.CompProperties_PillAlignment">
+          <isEvilPill>true</isEvilPill>
+        </li>
+      </value>
+    </match>
   </Operation>
 </Patch>

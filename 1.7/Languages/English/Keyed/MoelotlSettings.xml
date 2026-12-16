@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mod settings -->
+  <Moelotl_SettingsCategory>Corrupted Flesh Chunk Recycle</Moelotl_SettingsCategory>
+  <Moelotl_AutoTakeEmeticLabel>Auto-take emetic drug when food poisoned</Moelotl_AutoTakeEmeticLabel>
+  <Moelotl_AutoTakeEmeticDesc>Colonists suffering from food poisoning will try to find and take an emetic drug. When disabled, the drug can only be taken manually.</Moelotl_AutoTakeEmeticDesc>
+</LanguageData>

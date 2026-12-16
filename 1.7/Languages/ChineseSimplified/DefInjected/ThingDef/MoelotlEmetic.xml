@@ -3,4 +3,8 @@
   <!-- 翻江酊 -->
   <MoelotlEmeticDrug.label>翻江酊</MoelotlEmeticDrug.label>
   <MoelotlEmeticDrug.description>以腐蚀肉块为主料研磨而成的暗红色药剂。服用后药物会刺激胃部剧烈收缩，引发连续呕吐，将胃中腐坏的食物连同毒素一并排出，从而快速消除食物中毒。</MoelotlEmeticDrug.description>
+  <!-- 服用动作文案：父 def DrugPillBase 的原始值 "Take {0}" / "Taking {0}." 是纯文本字段，
+       不经翻译表就会在中文环境直接显示英文单词，故在此按原版药物（如 Penoxycyline）的做法覆写 -->
+  <MoelotlEmeticDrug.ingestible.ingestCommandString>服用{0}</MoelotlEmeticDrug.ingestible.ingestCommandString>
+  <MoelotlEmeticDrug.ingestible.ingestReportString>正在服用{0}。</MoelotlEmeticDrug.ingestible.ingestReportString>
 </LanguageData>

@@ -32,7 +32,7 @@ namespace MoelotlBloodIngredientRecycle
         }
 
         /// <summary>判断是否为邪修：是否挂载魔化脉络 hediff（来自 FactionExpand）。</summary>
-        private static bool IsEvilCultivator(Pawn p)
+        public static bool IsEvilCultivator(Pawn p)
         {
             HediffDef evilHediff = MoelotlAlchemyDefOf.Axolotl_OminousLotlQi;
             return p != null && p.health != null && evilHediff != null

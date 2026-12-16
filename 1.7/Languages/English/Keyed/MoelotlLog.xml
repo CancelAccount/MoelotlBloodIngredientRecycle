@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Log prefix: search this in Player.log to filter this mod's output (read by ModLog, falls back to a hardcoded constant before language load) -->
+  <Moelotl.LogPrefix>[Moelotl Recycle]</Moelotl.LogPrefix>
+</LanguageData>
