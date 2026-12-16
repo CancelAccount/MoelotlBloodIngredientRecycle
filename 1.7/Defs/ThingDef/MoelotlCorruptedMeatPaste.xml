@@ -5,7 +5,7 @@
   <ThingDef>
     <defName>MoelotlCorruptedMeatPaste</defName>
     <label>corrupted meat paste</label>
-    <description>A reddish paste ground from corrupted flesh chunks. It is steeped in malevolent and yin qi, tastes truly awful, and the diners had better never learn how it was made.</description>
+    <description>A paste ground from corrupted flesh chunks. The malevolent and yin qi of the dead still linger in it, and it tastes truly awful. The diners had better never learn how it was made.</description>
     <thingClass>ThingWithComps</thingClass>
     <selectable>true</selectable>
     <category>Item</category>
@@ -52,7 +52,7 @@
       <ingestEffect>EatMeat</ingestEffect>
       <ingestSound>RawMeat_Eat</ingestSound>
       <specialThoughtDirect>AteCorruptedMeatPaste</specialThoughtDirect>
-      <specialThoughtAsIngredient>AteCookedCorruptedMeatPaste</specialThoughtAsIngredient>
+      <specialThoughtAsIngredient>AteCorruptedMeatPaste</specialThoughtAsIngredient>
     </ingestible>
     <comps>
       <li Class="CompProperties_Forbiddable" />

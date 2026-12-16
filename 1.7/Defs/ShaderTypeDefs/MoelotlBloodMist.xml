@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- shaderPath last segment must equal the ShaderDef defName
+       (ShaderDatabase.TryLoadShader -> ShaderDefNameFor). -->
+  <ShaderTypeDef>
+    <defName>MoelotlBloodMist</defName>
+    <label>Moelotl procedural blood mist</label>
+    <shaderPath>Map/MoelotlBloodMist</shaderPath>
+  </ShaderTypeDef>
+</Defs>

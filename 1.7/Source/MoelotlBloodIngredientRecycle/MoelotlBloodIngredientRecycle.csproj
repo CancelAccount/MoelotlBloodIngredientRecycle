@@ -53,5 +53,10 @@
       <HintPath>..\..\..\..\..\UnityStubs.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <!-- RimWorld 1.7 runtime shader registry (Waylith.Rendering.ShaderRegistry) -->
+    <Reference Include="Waylith">
+      <HintPath>..\..\..\..\..\Waylith.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
   </ItemGroup>
 </Project>

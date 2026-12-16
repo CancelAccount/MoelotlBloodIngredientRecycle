@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ShaderTypeDef.shaderPath last segment must equal the ShaderDef defName
+       (ShaderDatabase.TryLoadShader -> ShaderDefNameFor). With that def present
+       the 1.7 runtime resolves it to the GLSL ShaderDef above instead of
+       looking for a legacy AssetBundle shader. -->
+  <ShaderTypeDef>
+    <defName>MoelotlBloodFlameGlow</defName>
+    <label>Moelotl blood flame dynamic glow</label>
+    <shaderPath>Map/MoelotlBloodFlameGlow</shaderPath>
+  </ShaderTypeDef>
+</Defs>

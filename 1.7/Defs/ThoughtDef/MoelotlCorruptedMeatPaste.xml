@@ -2,7 +2,7 @@
 <Defs>
   <!-- ================= 吃了腐蚀肉糜 ================= -->
   <!-- stage0：普通角色（心情惩罚）；stage1：邪修（挂魔化脉络 Axolotl_OminousLotlQi，心情加成）。
-       阶段由 Thought_Memory_CorruptedMeatPaste 按邪修身份选择；加成值对齐文化「喜爱食虫」+6 -->
+       阶段由 Thought_Memory_CorruptedMeatPaste 按邪修身份选择 -->
   <ThoughtDef>
     <defName>AteCorruptedMeatPaste</defName>
     <thoughtClass>MoelotlBloodIngredientRecycle.Thought_Memory_CorruptedMeatPaste</thoughtClass>
@@ -17,41 +17,13 @@
       <!-- stage0：普通角色（-10） -->
       <li>
         <label>ate corrupted meat paste</label>
-        <description>Urgh, disgusting. That stuff is an insult to my digestive system.</description>
+        <description>Urgh, disgusting. What even is this stuff made of?</description>
         <baseMoodEffect>-10</baseMoodEffect>
       </li>
       <!-- stage1：邪修（+6） -->
       <li>
-        <label>devoured raw flesh</label>
-        <description>Heh, fresh flesh, still bearing our mark...</description>
-        <baseMoodEffect>6</baseMoodEffect>
-      </li>
-    </stages>
-  </ThoughtDef>
-
-  <!-- ================= 吃了烹饪过的腐蚀肉糜 ================= -->
-  <!-- stage0：普通角色（心情惩罚）；stage1：邪修（心情加成，+6） -->
-  <ThoughtDef>
-    <defName>AteCookedCorruptedMeatPaste</defName>
-    <thoughtClass>MoelotlBloodIngredientRecycle.Thought_Memory_CorruptedMeatPaste</thoughtClass>
-    <showBubble>true</showBubble>
-    <icon>Things/Mote/ThoughtSymbol/Food</icon>
-    <durationDays>1</durationDays>
-    <!--苦行者豁免此想法-->
-    <nullifyingTraits>
-      <li>Ascetic</li>
-    </nullifyingTraits>
-    <stages>
-      <!-- stage0：普通角色（-5） -->
-      <li>
-        <label>ate cooked corrupted meat paste</label>
-        <description>What... what is this even made from?</description>
-        <baseMoodEffect>-5</baseMoodEffect>
-      </li>
-      <!-- stage1：邪修（+6） -->
-      <li>
         <label>a meal of flesh</label>
-        <description>Ahh, this is exactly the taste I wanted~</description>
+        <description>No delicacy can compare to the treat we crafted with our own hands...</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
     </stages>

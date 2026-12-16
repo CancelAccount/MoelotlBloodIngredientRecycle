@@ -5,8 +5,18 @@
   <RecipeDef>
     <defName>MakeMoelotlCorruptedMeatPaste</defName>
     <label>Make corrupted meat paste</label>
-    <description>Chop the corrupted flesh chunks into the corrupted meat paste.</description>
+    <description>Grind the corrupted flesh chunks into corrupted meat paste. Remember to thoroughly clean the counter when finished.</description>
     <jobString>Making corrupted meat paste.</jobString>
+    <!-- 制作污渍：每次迭代完成在制作小人周围生成血迹（单份 1~2 格） -->
+    <workerClass>MoelotlBloodIngredientRecycle.RecipeWorker_CraftBloodFilth</workerClass>
+    <modExtensions>
+      <li Class="MoelotlBloodIngredientRecycle.ModExtension_CraftBloodFilth">
+        <chance>0.5</chance>
+        <minFilthCount>1</minFilthCount>
+        <maxFilthCount>2</maxFilthCount>
+        <radius>1.9</radius>
+      </li>
+    </modExtensions>
     <!-- 工作速度与技能：屠宰 -->
     <workSpeedStat>ButcheryFleshSpeed</workSpeedStat>
     <workSkill>Cooking</workSkill>
@@ -15,9 +25,10 @@
     <workAmount>300</workAmount>
     <allowMixingIngredients>false</allowMixingIngredients>
     <targetCountAdjustment>10</targetCountAdjustment>
-    <!-- 制作台：屠宰台 -->
+    <!-- 制作台：屠宰台 / 萌螈捣药台 -->
     <recipeUsers>
       <li>TableButcher</li>
+      <li>Axolotl_GrindingTable</li>
     </recipeUsers>
     <ingredients>
       <!-- 主料：腐蚀肉块 -->
@@ -46,8 +57,18 @@
   <RecipeDef>
     <defName>MakeMoelotlCorruptedMeatPasteX4</defName>
     <label>Make corrupted meat paste x4</label>
-    <description>Chop the corrupted flesh chunks into the corrupted meat paste.</description>
+    <description>Grind corrupted flesh chunks in bulk into corrupted meat paste. Remember to thoroughly clean the counter when finished.</description>
     <jobString>Making corrupted meat paste x4.</jobString>
+    <!-- 制作污渍：每次迭代完成在制作小人周围生成血迹（批量 1~4 格） -->
+    <workerClass>MoelotlBloodIngredientRecycle.RecipeWorker_CraftBloodFilth</workerClass>
+    <modExtensions>
+      <li Class="MoelotlBloodIngredientRecycle.ModExtension_CraftBloodFilth">
+        <chance>0.5</chance>
+        <minFilthCount>1</minFilthCount>
+        <maxFilthCount>4</maxFilthCount>
+        <radius>1.9</radius>
+      </li>
+    </modExtensions>
     <!-- 工作速度与技能：屠宰 -->
     <workSpeedStat>ButcheryFleshSpeed</workSpeedStat>
     <workSkill>Cooking</workSkill>
@@ -56,9 +77,10 @@
     <workAmount>1200</workAmount>
     <allowMixingIngredients>false</allowMixingIngredients>
     <targetCountAdjustment>10</targetCountAdjustment>
-    <!-- 制作台：屠宰台 -->
+    <!-- 制作台：屠宰台 / 萌螈捣药台 -->
     <recipeUsers>
       <li>TableButcher</li>
+      <li>Axolotl_GrindingTable</li>
     </recipeUsers>
     <ingredients>
       <!-- 主料：腐蚀肉块 -->

@@ -7,7 +7,7 @@
   <ThingDef ParentName="Axolotl_AlchemyBuilding">
     <defName>Moelotl_BloodDeputyStove</defName>
     <label>Blood Fiend Furnace</label>
-    <description>A deputy furnace modified with blood sect secret arts. It burns more unstable sinister substances in exchange for faster refining. However, it is more likely to go out of control and explode when refining pills of conflicting nature. In addition, burning such evil things fills the surroundings with blood fiend qi, affecting the moods of nearby colonists.</description>
+    <description>A furnace modified with blood sect secret arts. It burns more unstable sinister substances in exchange for faster refining. However, it is more likely to go out of control and explode when refining pills of conflicting nature. In addition, burning such evil things fills the surroundings with blood fiend qi, so please keep it away from residential areas.</description>
     <descriptionHyperlinks>
       <ThingDef>Axolotl_AlchemyStove_Neolithic</ThingDef>
       <ThingDef>Axolotl_BloodIngredient</ThingDef>
