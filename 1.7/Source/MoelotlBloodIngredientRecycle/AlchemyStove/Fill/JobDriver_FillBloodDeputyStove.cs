@@ -57,7 +57,7 @@ namespace MoelotlBloodIngredientRecycle
                 Thing fuel = Fuel;
                 if (dest != null && fuel != null)
                 {
-                    job.count = BloodFuelUtility.GetFillCount(dest, fuel.def);
+                    job.count = BloodFuelUtility.GetFillCount(dest, fuel);
                 }
             });
 
@@ -98,10 +98,9 @@ namespace MoelotlBloodIngredientRecycle
                     return;
                 }
 
-                float price = BloodFuelUtility.GetFuelPerPiece(carried.def);
-                if (price > 0f)
+                float points = BloodFuelUtility.GetFuelPoints(carried);
+                if (points > 0f)
                 {
-                    float points = carried.stackCount * price;
                     dest.AddFule(points);
 
                     FleckDef fleck = MoelotlAlchemyDefOf.Moelotl_CorruptedFuelMist;

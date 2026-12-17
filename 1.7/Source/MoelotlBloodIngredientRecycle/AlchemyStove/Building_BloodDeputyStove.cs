@@ -1,5 +1,6 @@
 using System.Text;
 using Axolotl;
+using RimWorld;
 using Verse;
 
 namespace MoelotlBloodIngredientRecycle
@@ -13,6 +14,15 @@ namespace MoelotlBloodIngredientRecycle
     {
         public Building_BloodDeputyStove()
         {
+        }
+
+        /// <summary>
+        /// 选中血煞炉时自动打开燃料筛选页，与本体返魂炉的交互一致。
+        /// </summary>
+        public override void Notify_ThingSelected()
+        {
+            base.Notify_ThingSelected();
+            InspectPaneUtility.OpenTab(typeof(ITab_BloodDeputyStove));
         }
 
         public override string GetInspectString()

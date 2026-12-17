@@ -11,7 +11,7 @@ namespace MoelotlBloodIngredientRecycle
     public static class ModInitLog
     {
         /// <summary>初始化文案（本模组个性口号，正文由作者填写；&lt;b&gt; 加粗 + ModLog.Emphasize 的主题色）。</summary>
-        private const string InitText = "<b>该画面记录了5500翠象年两个殖民者面对腐蚀肉糜制作的奢侈食物面露难色的场景</b>";
+        private const string InitText = "<b>该画面记录了5500年翠象两个殖民者面对腐蚀肉糜制作的奢侈食物面露难色的场景</b>";
 
         static ModInitLog()
         {

@@ -28,7 +28,7 @@ namespace MoelotlBloodIngredientRecycle
                     && pawn.CanReserve(x, 1, -1, null, false)
                     && dest.allowedStuffSettings != null
                     && dest.allowedStuffSettings.AllowedToAccept(x)
-                    && BloodFuelUtility.GetFuelPerPiece(x.def) > 0f;
+                    && BloodFuelUtility.GetFuelPoints(x) > 0f;
             };
 
             return GenClosest.ClosestThingReachable(
@@ -62,7 +62,7 @@ namespace MoelotlBloodIngredientRecycle
             }
 
             Job job = JobMaker.MakeJob(MoelotlAlchemyDefOf.Moelotl_FillBloodDeputyStove, t, fuel);
-            job.count = BloodFuelUtility.GetFillCount(dest, fuel.def);
+            job.count = BloodFuelUtility.GetFillCount(dest, fuel);
             return job;
         }
 

@@ -2,7 +2,7 @@
 <Defs>
   <!-- ================= 血煞炉（独立血炉建筑） ================= -->
   <!-- 继承萌螈普通副炉的燃料点数体系（RefineFuelCount 容量10），
-       只装血煞材料与阴气材料，与普通返魂炉并存、互斥。
+       只装血煞材料、阴气材料与异象实体尸体，与普通返魂炉并存、互斥。
        美术过渡期复用萌螈返魂炉贴图，后续替换为血煞风格独立贴图。 -->
   <ThingDef ParentName="Axolotl_AlchemyBuilding">
     <defName>Moelotl_BloodDeputyStove</defName>
@@ -35,7 +35,7 @@
     <building>
       <!-- 基类实现IStoreSettingsParent；不配置fixedStorageSettings（父级无硬约束，
            GetParentStoreSettings返回null，装填不会被父级空filter拦截），
-           defaultStorageSettings列出8种血煞燃料，供玩家在存储标签页筛选装填类型 -->
+           defaultStorageSettings列出8种血煞燃料 + 异象实体尸体分类，作为筛选页初始勾选状态 -->
       <defaultStorageSettings>
         <filter>
           <thingDefs>
@@ -50,6 +50,10 @@
             <li MayRequire="fxz.moelotlzombie.update">AxoZombieTailD</li>
             <li MayRequire="fxz.moelotlzombie.update">AxoZombieTailE</li>
           </thingDefs>
+          <categories>
+            <!-- 异象 DLC 实体尸体（Anomaly 软依赖，缺席时自动跳过） -->
+            <li MayRequire="Ludeon.RimWorld.Anomaly">CorpsesEntity</li>
+          </categories>
         </filter>
       </defaultStorageSettings>
       <buildingTags>
@@ -99,6 +103,8 @@
       <li Class="MoelotlBloodIngredientRecycle.ModExtension_BloodFuel">
         <!-- 腐蚀肉块每块燃料值 -->
         <chunkFuelPerPiece>0.5</chunkFuelPerPiece>
+        <!-- 异象实体尸体点数倍率：每具 = 体型 × 躯体完整度 × 倍率 -->
+        <entityCorpseFuelMultiplier>1.0</entityCorpseFuelMultiplier>
         <!-- 心情光环作用半径（格）：运行时影响该半径内角色的心情 -->
         <moodRadius>10</moodRadius>
         <fuelDefs>

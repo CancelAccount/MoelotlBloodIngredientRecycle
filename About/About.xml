@@ -11,18 +11,18 @@
   </supportedVersions>
   <description>
     腐蚀肉块回收方案：
-    1.制成翻江酊，可以使人物呕吐从而快速消除食物中毒，但是药性剧烈，会降低服用者心情。
-    2.新增建筑血煞炉：以阴煞之物为燃料，对炼制夜叉珍珠和赤血丹有所助益，但若是正道丹药则会增加炸炉风险。
-    3.可以制成腐蚀肉糜，食用性质等同于异象DLC扭曲肉，具有2阴气，喂食给僵尸会激发其嗜血本性（需订阅僵尸扩展）。
+    1.老实炼丹，很枯燥吧：新增建筑血煞炉——以阴煞之物为燃料，可以加速丹药的炼制速度，但在炼制正道丹药时会增加炸炉风险。
+    2.神秘小饮料：制成翻江酊，通过药物催吐快速消除食物中毒，但是药性剧烈，会降低服用者心情。
+    3.震撼美味：可以制成腐蚀肉糜，非邪修食用会降低大量心情；若同时订阅僵尸扩展则具有2阴气，喂食给僵尸会激发其凶性。
 
     注：本模组中血煞炉的炸炉概率按萌螈模组实际生效的公式（90~135天，而非注释中的30~60天）设置。
     因此，本模组使用的炸炉时间削减公式数值不随萌螈模组改变计算公式而改变，但若萌螈模组修改则可能导致使用血煞炉的炸炉间隔比返魂炉还长。
     如果在游玩过程中遇到问题，请在创意工坊中报告。
 
     MoeLotl Corrupted Flesh Chunk Recycle:
-    1. Can be crafted into Emetic drug, which makes a character vomit and quickly cures food poisoning, but the drug is potent and will reduce the user's mood.
-    2. Adds a new building, the Blood Fiend Furnace: burning items of yin and malevolent qi as fuel, it helps refine Yaksha Pearls and Crimson Blood pills, but increases the risk of furnace explosion for righteous pills.
-    3. Can be crafted into corrupted meat paste, with edible properties equivalent to twisted flesh from the Anomaly DLC, carrying 2 yin qi; feeding it to zombies will arouse their bloodthirsty nature (requires the zombie expansion).
+    1. Adds a new building, the Blood Fiend Furnace — burning items of yin and malevolent qi as fuel, it speeds up pill refining, but increases the risk of furnace explosion when refining righteous pills.
+    2. Can be crafted into Emetic drug, which forces vomiting through medicine to quickly cure food poisoning, but the drug is potent and will reduce the user's mood.
+    3. Can be crafted into corrupted meat paste; non-evil cultivators who eat it will suffer a large mood penalty. If the zombie expansion is also installed, it carries 2 yin qi, and feeding it to zombies will arouse their bloodthirsty nature.
 
     Note: In this mod, the Blood Fiend Furnace's explosion probability is set according to the formula actually in effect in the MoeLotl mod (90~135 days, rather than the 30~60 days in the comments).
     Therefore, the values of the explosion time reduction formula used by this mod do not change when the MoeLotl mod changes its calculation formula; however, if the MoeLotl mod does modify it, the explosion interval of the Blood Fiend Furnace may become longer than that of the Soul-Returning Furnace.

@@ -21,6 +21,9 @@ namespace MoelotlBloodIngredientRecycle
         /// <summary>单块腐蚀肉块点数</summary>
         public float chunkFuelPerPiece = 0.5f;
 
+        /// <summary>异象实体尸体点数倍率：每具点数 = 体型 × 躯体完整度 × 倍率</summary>
+        public float entityCorpseFuelMultiplier = 1f;
+
         /// <summary>通用燃料定价表（僵尸扩展材料）</summary>
         public List<FuelPriceEntry> fuelDefs = new List<FuelPriceEntry>();
 
