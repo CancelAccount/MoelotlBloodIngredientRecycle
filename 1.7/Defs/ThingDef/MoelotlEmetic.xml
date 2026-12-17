@@ -5,7 +5,7 @@
   <ThingDef ParentName="DrugPillBase">
     <defName>MoelotlEmeticDrug</defName>
     <label>Emetic drug</label>
-    <description>A dark-red drug ground from corrupted flesh chunks. When taken, it triggers violent stomach contractions and repeated vomiting, expelling rotted food and toxins, thereby quickly curing food poisoning.</description>
+    <description>A drug ground from corrupted flesh chunks. When taken, it triggers violent stomach contractions and repeated vomiting, expelling rotted food and toxins, thereby quickly curing food poisoning.</description>
     <descriptionHyperlinks>
       <HediffDef>MoelotlEmeticHigh</HediffDef>
       <ThingDef>Axolotl_GrindingTable</ThingDef>

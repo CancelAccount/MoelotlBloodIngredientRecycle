@@ -20,7 +20,7 @@
       <li>Axolotl_GrindingTable</li>
     </recipeUsers>
     <!-- 前置研究：萌螈炼丹（捣药台制药线） -->
-    <!-- 需要智识3，5肉块和1草药 -->
+    <!-- 需要智识3，2肉块和2草药 -->
     <researchPrerequisite>Axolotl_Research_Alchemy</researchPrerequisite>
     <skillRequirements>
       <Intellectual>3</Intellectual>
@@ -33,7 +33,7 @@
             <li>Axolotl_BloodIngredient</li>
           </thingDefs>
         </filter>
-        <count>5</count>
+        <count>2</count>
       </li>
       <!-- 草药 -->
       <li>
@@ -42,7 +42,7 @@
             <li>MedicineHerbal</li>
           </thingDefs>
         </filter>
-        <count>1</count>
+        <count>2</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
@@ -88,7 +88,7 @@
             <li>Axolotl_BloodIngredient</li>
           </thingDefs>
         </filter>
-        <count>20</count>
+        <count>8</count>
       </li>
       <!-- 辅料：草药 -->
       <li>
@@ -97,7 +97,7 @@
             <li>MedicineHerbal</li>
           </thingDefs>
         </filter>
-        <count>4</count>
+        <count>8</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>

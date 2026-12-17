@@ -64,9 +64,9 @@ $IncludeRootFiles = @('LoadFolders.xml')
 # 先整目录复制再 Remove-Item 会与它争抢句柄，偶发「正由另一进程使用」而中断打包。
 $ExcludeRelativeDirs = @('1.7\Source', '1.7\AssembliesDebug')
 
-# 需要从包内剔除的文件模式（相对包根递归匹配）：如本机后处理产物 .dds（不入库），
-# 剔除后包内容才严格等于 commit 内容，避免「同 commit 在不同机器重建得到不同内容的包」
-$ExcludeFilePatterns = @()
+# 需要从包内剔除的文件模式（相对包根递归匹配）：About/Preview.psd 是美术源文件，
+# 发布包只需 Preview.png；剔除后包内容才严格等于 commit 语义上的发布内容
+$ExcludeFilePatterns = @('*.psd')
 
 $DistDirName    = 'dist'                                # 打包输出目录（应加入 .gitignore）
 $DebugModSuffix = 'debug'                               # 调试包版本号与文件名后缀
@@ -93,7 +93,9 @@ function Get-ModVersion {
 
     if (-not (Test-Path $Path)) { throw "未找到 About.xml：$Path" }
 
-    [xml]$xml = Get-Content -Path $Path -Raw
+    # 显式按 UTF-8 读取：About.xml 可能不带 BOM，Windows PowerShell 5.1 的 Get-Content
+    # 会按系统 ANSI（中文系统为 GBK）解码，中文变乱码后 XML 解析直接失败
+    [xml]$xml = [System.IO.File]::ReadAllText($Path, (New-Object System.Text.UTF8Encoding $false))
     $version = $xml.ModMetaData.modVersion
     if ([string]::IsNullOrWhiteSpace($version)) {
         throw "About.xml 中缺少 <modVersion>，请先补全后再打包"

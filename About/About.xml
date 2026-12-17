@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>萌螈赤血府扩展：腐蚀肉块回收方案 MoeLotl Crimson Blood Sect Expansion: Corrupted Flesh Chunk Recycle</name>
+  <name>MoeLotl Crimson Blood Sect Expansion: Corrupted Flesh Chunk Recycle 萌螈赤血府扩展：腐蚀肉块回收方案</name>
   <author>Cancelation</author>
-  <!-- 显示名用于说明来源派系扩展（萌螈·赤血府）与核心玩法；packageId 保持不变，避免影响存档、创意工坊订阅与 loadAfter 引用 -->
+  <!--BloodIngredient是物品defname，写在id中，Corrupted Flesh Chunk是游戏展示名称，写在name中-->
   <packageId>Cancelation.MoelotlBloodIngredientRecycle</packageId>
   <!-- 版本号唯一人工编辑点：zip 名、git tag、Release 标题都由 Tools/Build-Release.ps1 从这里派生 -->
   <modVersion>1.0.0</modVersion>
