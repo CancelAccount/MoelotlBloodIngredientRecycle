@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Moelotl Corrupted Flesh Chunk Recycle 腐蚀肉块回收方案</name>
+  <name>萌螈赤血府扩展：腐蚀肉块回收方案 MoeLotl Crimson Blood Sect Expansion: Corrupted Flesh Chunk Recycle</name>
   <author>Cancelation</author>
-  <!-- 模组名和ID名不一致是因为物品DefName和label不一致 ，此处ID为物品DefName，模组名则为物品label-->
+  <!-- 显示名用于说明来源派系扩展（萌螈·赤血府）与核心玩法；packageId 保持不变，避免影响存档、创意工坊订阅与 loadAfter 引用 -->
   <packageId>Cancelation.MoelotlBloodIngredientRecycle</packageId>
   <!-- 版本号唯一人工编辑点：zip 名、git tag、Release 标题都由 Tools/Build-Release.ps1 从这里派生 -->
-  <modVersion>0.1.0</modVersion>
+  <modVersion>1.0.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
   <description>
-    腐蚀肉块回收方案：
+    萌螈赤血府扩展：腐蚀肉块回收方案
     1.老实炼丹，很枯燥吧：新增建筑血煞炉——以阴煞之物为燃料，可以加速丹药的炼制速度，但在炼制正道丹药时会增加炸炉风险。
     2.神秘小饮料：制成翻江酊，通过药物催吐快速消除食物中毒，但是药性剧烈，会降低服用者心情。
     3.震撼美味：可以制成腐蚀肉糜，非邪修食用会降低大量心情；若同时订阅僵尸扩展则具有2阴气，喂食给僵尸会激发其凶性。
@@ -19,7 +19,7 @@
     因此，本模组使用的炸炉时间削减公式数值不随萌螈模组改变计算公式而改变，但若萌螈模组修改则可能导致使用血煞炉的炸炉间隔比返魂炉还长。
     如果在游玩过程中遇到问题，请在创意工坊中报告。
 
-    MoeLotl Corrupted Flesh Chunk Recycle:
+    MoeLotl Crimson Blood Sect Expansion: Corrupted Flesh Chunk Recycle
     1. Adds a new building, the Blood Fiend Furnace — burning items of yin and malevolent qi as fuel, it speeds up pill refining, but increases the risk of furnace explosion when refining righteous pills.
     2. Can be crafted into Emetic drug, which forces vomiting through medicine to quickly cure food poisoning, but the drug is potent and will reduce the user's mood.
     3. Can be crafted into corrupted meat paste; non-evil cultivators who eat it will suffer a large mood penalty. If the zombie expansion is also installed, it carries 2 yin qi, and feeding it to zombies will arouse their bloodthirsty nature.
