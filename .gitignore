@@ -32,3 +32,6 @@ Desktop.ini
 # 1.7 游戏内上传器 bake 出的资产包（落在各 load folder 根目录），属构建产物，不入库
 Assets.zip
 Assets.zip.*
+
+# 本地调试截图，不入库
+.screenshots/
