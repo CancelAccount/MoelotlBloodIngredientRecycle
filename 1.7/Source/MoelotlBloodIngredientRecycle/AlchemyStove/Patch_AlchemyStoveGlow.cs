@@ -34,7 +34,8 @@ namespace MoelotlBloodIngredientRecycle
         private static readonly int GameSecondsId = Shader.PropertyToID("_GameSeconds");
 
         private static readonly Color GlowColor = new Color(1.0f, 0.0f, 0.0f, 1.0f);
-        private const float GlowStrength = 1.35f;
+        // 2026-12-18：1.35 → 1.5，略微提高辉光亮度表现。
+        private const float GlowStrength = 1.5f;
         private const float GlowRadius = 1.0f;
         private const float GlowFlicker = 0.15f;
 
