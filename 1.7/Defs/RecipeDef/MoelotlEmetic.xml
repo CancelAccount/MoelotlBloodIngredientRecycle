@@ -19,9 +19,9 @@
     <recipeUsers>
       <li>Axolotl_GrindingTable</li>
     </recipeUsers>
-    <!-- 前置研究：萌螈炼丹（捣药台制药线） -->
+    <!-- 前置研究：镶金翠竹（Axolotl_Research_BasePlant，萌螈早期基础研究） -->
     <!-- 需要智识3，2肉块和2草药 -->
-    <researchPrerequisite>Axolotl_Research_Alchemy</researchPrerequisite>
+    <researchPrerequisite>Axolotl_Research_BasePlant</researchPrerequisite>
     <skillRequirements>
       <Intellectual>3</Intellectual>
     </skillRequirements>
@@ -75,8 +75,8 @@
     <recipeUsers>
       <li>Axolotl_GrindingTable</li>
     </recipeUsers>
-    <!-- 前置研究：萌螈炼丹 -->
-    <researchPrerequisite>Axolotl_Research_Alchemy</researchPrerequisite>
+    <!-- 前置研究：镶金翠竹（Axolotl_Research_BasePlant） -->
+    <researchPrerequisite>Axolotl_Research_BasePlant</researchPrerequisite>
     <skillRequirements>
       <Intellectual>3</Intellectual>
     </skillRequirements>
